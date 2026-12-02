@@ -1,11 +1,14 @@
-import { useState } from "react";
-import { ArrowLeft, BadgeCheck, CheckCircle2, Clock3, LoaderCircle, Plane, User } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowLeft, CheckCircle2, Clock3, LoaderCircle, Plane, User } from "lucide-react";
 import Countdown from "@/components/Countdown";
+import HoldPicker from "@/components/HoldPicker";
 import QrCode from "@/components/QrCode";
-import { BOOKING_OPEN, arrivalMinutes, fmtDuration, fmtTime, storeReservation, type Flight, type Passenger, type Reservation } from "@/lib/booking";
+import { BOOKING_OPEN, arrivalMinutes, fmtDuration, fmtTime, storeReservation, type Flight, type HoldChoice, type Passenger, type Reservation } from "@/lib/booking";
 import { createProviderHold, ProviderApiError } from "@/lib/api";
+import { createInternalHold, holdFee, HoldApiError } from "@/lib/holds";
 import { verificationUrl } from "@/lib/provider-booking";
 import { providerCopy } from "@/i18n/provider";
+import { HOLD } from "@/i18n/hold";
 import { getAttribution, trackEvent } from "@/lib/analytics";
 import { useI18n } from "@/i18n";
 
@@ -23,14 +26,19 @@ const newPassenger = (): Passenger => ({ firstName: "", lastName: "", email: "",
 export default function BookingPage({ flight: f, pax, partnerKey, onBack, onManage, onHome }: Props) {
   const { tr, lang, fmtMoney, fmtDate, fmtDateTime, fill } = useI18n();
   const copy = providerCopy(lang);
+  const h = HOLD[lang];
   const [passengers, setPassengers] = useState<Passenger[]>(Array.from({ length: pax }, newPassenger));
+  const [choice, setChoice] = useState<HoldChoice>(0);
+  const externalOrderId = useRef(crypto.randomUUID());
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [reservation, setReservation] = useState<Reservation | null>(null);
-  const total = f.priceLight * pax;
+  const fare = f.priceLight * pax;
+  const fee = choice === 0 ? 0 : holdFee(choice, pax);
+  const total = fare + fee;
 
   const updatePax = (index: number, patch: Partial<Passenger>) => {
-    setPassengers((list) => list.map((passenger, i) => i === index ? { ...passenger, ...patch } : passenger));
+    setPassengers((list) => list.map((passenger, i) => (i === index ? { ...passenger, ...patch } : passenger)));
   };
 
   const submit = async () => {
@@ -46,18 +54,24 @@ export default function BookingPage({ flight: f, pax, partnerKey, onBack, onMana
     setError("");
     setSubmitting(true);
     try {
-      const created = await createProviderHold(f, passengers, partnerKey);
+      const created = choice === 0
+        ? await createProviderHold(f, passengers, partnerKey)
+        : await createInternalHold(f, passengers, partnerKey, choice, externalOrderId.current);
+      externalOrderId.current = crypto.randomUUID();
       const confirmed = { ...created, attribution: getAttribution() };
       trackEvent("booking_created", {
         value: confirmed.total,
         currency: confirmed.currency ?? confirmed.snapshot.currency ?? "EUR",
         passengers: confirmed.passengers.length,
         provider_live: confirmed.providerLive === true,
+        hold_hours: confirmed.holdHours,
       });
       storeReservation(confirmed);
       setReservation(confirmed);
     } catch (cause) {
-      if (cause instanceof ProviderApiError &&
+      if (cause instanceof HoldApiError && cause.code === "offer_unavailable") {
+        setError(h.expiredOffer);
+      } else if (cause instanceof ProviderApiError &&
           (cause.code === "order_created_storage_failed" || cause.code === "order_created_mapping_failed")) {
         const ids = ["reference", "providerOrderId", "airlinePnr"]
           .map((key) => {
@@ -88,7 +102,11 @@ export default function BookingPage({ flight: f, pax, partnerKey, onBack, onMana
               <a href={verification} className="rounded-2xl bg-white p-3.5 shadow-lg" aria-label={copy.qr}><QrCode value={verification} size={132} /></a>
               <div className="space-y-3 text-start">
                 <div className="rounded-2xl bg-white/10 px-6 py-4 ring-1 ring-white/25 backdrop-blur"><div className="text-[11px] font-bold uppercase tracking-widest text-night-200">{copy.reference}</div><div className="font-display text-2xl font-extrabold tracking-wider">{r.code}</div></div>
-                <div className="rounded-2xl bg-white/10 px-6 py-4 ring-1 ring-white/25 backdrop-blur"><div className="text-[11px] font-bold uppercase tracking-widest text-night-200">{copy.airlinePnr}</div><div className="font-display text-2xl font-extrabold tracking-wider">{r.airlinePnr}</div></div>
+                {r.airlinePnr ? (
+                  <div className="rounded-2xl bg-white/10 px-6 py-4 ring-1 ring-white/25 backdrop-blur"><div className="text-[11px] font-bold uppercase tracking-widest text-night-200">{copy.airlinePnr}</div><div className="font-display text-2xl font-extrabold tracking-wider">{r.airlinePnr}</div></div>
+                ) : (
+                  <div className="rounded-2xl bg-amber-400/20 px-6 py-4 ring-1 ring-amber-300/40 backdrop-blur"><div className="text-[11px] font-bold uppercase tracking-widest text-amber-100">{h.internalTag}</div><div className="text-sm font-semibold">{h.internalNote}</div></div>
+                )}
               </div>
             </div>
             <p className="mt-4 text-xs text-night-200">{copy.qr}</p>
@@ -120,9 +138,9 @@ export default function BookingPage({ flight: f, pax, partnerKey, onBack, onMana
             <div className="grid grid-cols-2 gap-3"><label className="text-xs font-semibold text-night-500">{copy.title}<select className="input mt-1" value={p.title} onChange={(e) => updatePax(i, { title: e.target.value as "mr" | "ms" })}><option value="mr">{copy.mr}</option><option value="ms">{copy.ms}</option></select></label><label className="text-xs font-semibold text-night-500">{copy.gender}<select className="input mt-1" value={p.gender} onChange={(e) => updatePax(i, { gender: e.target.value as "m" | "f" })}><option value="m">{copy.male}</option><option value="f">{copy.female}</option></select></label></div>
           </div></div>)}
         </section>
-        <section className="card p-6"><h2 className="flex items-center gap-2 font-display text-lg font-extrabold"><Clock3 className="h-5 w-5 text-night-600" /> {tr.bk.holdT}</h2><p className="mt-2 text-sm text-night-600">{f.holdEligible ? copy.holdTerms : copy.noHold}</p>{f.paymentRequiredBy && <p className="mt-3 text-sm font-semibold text-night-800">{fill(tr.cf.expAt, { t: fmtDateTime(Date.parse(f.paymentRequiredBy)) })}</p>}</section>
+        <section className="card p-6"><h2 className="flex items-center gap-2 font-display text-lg font-extrabold"><Clock3 className="h-5 w-5 text-night-600" /> {h.title}</h2><HoldPicker value={choice} onChange={setChoice} pax={pax} disabled={submitting} /></section>
       </div>
-      <aside className="h-fit lg:sticky lg:top-24"><div className="card overflow-hidden"><div className="sky-gradient px-5 py-4 text-white"><div className="flex flex-wrap items-center gap-2 font-display font-extrabold">{f.from.city} ({f.from.code})<Plane className="h-4 w-4" />{f.to.city} ({f.to.code})</div><div className="mt-1 text-xs text-night-200">{fmtDate(f.date)} · {f.flightNo} · {fmtDuration(f.durationMinutes)}</div>{f.airline && <div className="mt-1 text-xs text-night-200">{fill(copy.operatedBy, { airline: f.airline })}</div>}</div><div className="p-5 text-sm"><div className="flex justify-between gap-2 text-night-600"><span>{copy.providerFare} ({pax}×)</span><span className="font-semibold">{fmtMoney(total, f.currency)}</span></div><div className="mt-3 flex justify-between border-t border-night-100 pt-3 font-display text-lg font-extrabold"><span>{tr.bk.total}</span><span>{fmtMoney(total, f.currency)}</span></div><p className="mt-3 text-[11px] leading-relaxed text-night-500">{copy.holdTerms}</p>{error && <p className="mt-3 rounded-lg bg-red-50 p-2.5 text-xs font-semibold text-red-600" role="alert">{error}</p>}{BOOKING_OPEN ? <button className="btn-primary mt-4 w-full" onClick={submit} disabled={submitting || !f.bookable || !f.holdEligible}>{submitting ? <><LoaderCircle className="h-4 w-4 animate-spin" />{copy.creating}</> : tr.bk.submit}</button> : <><p className="mt-4 rounded-lg bg-amber-50 p-2.5 text-xs font-semibold text-amber-700">{tr.bk.closedNote}</p><button type="button" disabled className="btn-primary mt-3 w-full cursor-not-allowed opacity-50">{tr.bk.submit}</button></>}</div></div></aside>
+      <aside className="h-fit lg:sticky lg:top-24"><div className="card overflow-hidden"><div className="sky-gradient px-5 py-4 text-white"><div className="flex flex-wrap items-center gap-2 font-display font-extrabold">{f.from.city} ({f.from.code})<Plane className="h-4 w-4" />{f.to.city} ({f.to.code})</div><div className="mt-1 text-xs text-night-200">{fmtDate(f.date)} · {f.flightNo} · {fmtDuration(f.durationMinutes)}</div>{f.airline && <div className="mt-1 text-xs text-night-200">{fill(copy.operatedBy, { airline: f.airline })}</div>}</div><div className="p-5 text-sm"><div className="flex justify-between gap-2 text-night-600"><span>{copy.providerFare} ({pax}×)</span><span className="font-semibold tabular-nums">{fmtMoney(fare, f.currency)}</span></div>{fee > 0 && <div className="mt-2 flex justify-between gap-2 text-night-600"><span>Hold fee ({pax}×)</span><span className="font-semibold tabular-nums">{fmtMoney(fee, f.currency)}</span></div>}<div className="mt-3 flex justify-between border-t border-night-100 pt-3 font-display text-lg font-extrabold"><span>{tr.bk.total}</span><span className="tabular-nums">{fmtMoney(total, f.currency)}</span></div><p className="mt-3 text-[11px] leading-relaxed text-night-500">{copy.holdTerms}</p>{error && <p className="mt-3 rounded-lg bg-red-50 p-2.5 text-xs font-semibold text-red-600" role="alert">{error}</p>}{BOOKING_OPEN ? <button className="btn-primary mt-4 w-full" onClick={submit} disabled={submitting || !f.bookable || (choice === 0 && !f.holdEligible)}>{submitting ? <><LoaderCircle className="h-4 w-4 animate-spin" />{copy.creating}</> : tr.bk.submit}</button> : <><p className="mt-4 rounded-lg bg-amber-50 p-2.5 text-xs font-semibold text-amber-700">{tr.bk.closedNote}</p><button type="button" disabled className="btn-primary mt-3 w-full cursor-not-allowed opacity-50">{tr.bk.submit}</button></>}</div></div></aside>
       </div>
     </div></div>
   );
