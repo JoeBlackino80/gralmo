@@ -66,6 +66,8 @@ export interface Reservation {
   provider?: "duffel";
   providerOrderId?: string;
   providerLive?: boolean;
+  /** internal_hold = GRL hold bez airline PNR. */
+  recordType?: "internal_hold";
   currency?: string;
   flightId: string;
   snapshot: Flight;
@@ -195,3 +197,12 @@ export function remaining(r: Reservation) {
     ms,
   };
 }
+
+export const HOLD_OPTIONS = [
+  { hours: 72, fee: 0, tier: "H72" },
+  { hours: 168, fee: 12, tier: "H7" },
+  { hours: 504, fee: 25, tier: "H21" },
+] as const;
+
+export type HoldHours = 72 | 168 | 504;
+export type HoldChoice = 0 | HoldHours;
