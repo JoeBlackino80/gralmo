@@ -1,4 +1,5 @@
 import type { DICTS, Lang } from "../i18n";
+import { HOLDS } from "./staging-holds";
 
 type Dict = (typeof DICTS)[Lang];
 type Overrides = {
@@ -10,13 +11,18 @@ type Overrides = {
   footer: Partial<Dict["footer"]>;
   mg: Partial<Dict["mg"]>;
   x: Partial<Dict["x"]>;
+  holdSec: Partial<Dict["holdSec"]>;
+  flight: Partial<Dict["flight"]>;
+  pr: Partial<Dict["pr"]>;
 };
 
 const overrides: Record<Lang, Overrides> = {
   en: {
     hero: {
-      badge: "Global flight search",
-      sub: "Search current airline offers, compare operating carriers, aircraft and fares, and verify an existing reservation in one place.",
+      badge: "Approved partners · 72–504 h holds",
+      t1: "Hold a seat.",
+      t2: "Up to 21 days.",
+      sub: "Approved partners sell real carrier inventory under one brand. Reservations, holds and every PNR stay with GRALMO air.",
     },
     dest: { badge: "Global search", text: "Explore current airline offers from Abu Dhabi and other airports worldwide." },
     why: {
@@ -27,7 +33,8 @@ const overrides: Record<Lang, Overrides> = {
     stats: { base: "planned home base" },
     cta: { text: "Enter your GRALMO order reference and a passenger's last name to verify your itinerary." },
     footer: {
-      tag: "GRALMO air is a Dubai-registered travel brand with a planned Abu Dhabi base. Search current airline offers and verify reservations online.",
+      tag: "GRALMO air is a sales brand, not an airline. Flights are operated by partner carriers named on every offer.",
+      operator: "Sales brand of Ardelis Consulting Limited (Seychelles) · Company no. 117245 · no AOC",
       b2: "Reservation verification",
     },
     mg: { sub: "Enter your GRALMO order reference and a passenger's last name to verify your itinerary.", ph: "GRLABCDE" },
@@ -55,8 +62,10 @@ const overrides: Record<Lang, Overrides> = {
   },
   de: {
     hero: {
-      badge: "Globale Flugsuche",
-      sub: "Suchen Sie aktuelle Airline-Angebote, vergleichen Sie Betreiber, Flugzeuge und Preise und prüfen Sie bestehende Reservierungen an einem Ort.",
+      badge: "Freigeschaltete Partner · Holds 72–504 Std.",
+      t1: "Sitzplatz halten.",
+      t2: "Bis zu 21 Tage.",
+      sub: "Freigeschaltete Partner verkaufen echte Airline-Kapazität unter einer Marke. Reservierungen, Holds und jede PNR bleiben bei GRALMO air."
     },
     dest: { badge: "Globale Suche", text: "Entdecken Sie aktuelle Airline-Angebote ab Abu Dhabi und anderen Flughäfen weltweit." },
     why: {
@@ -67,7 +76,8 @@ const overrides: Record<Lang, Overrides> = {
     stats: { base: "geplante Heimatbasis" },
     cta: { text: "Geben Sie Ihre GRALMO-Auftragsreferenz und den Nachnamen eines Passagiers ein, um Ihre Reiseroute zu prüfen." },
     footer: {
-      tag: "GRALMO air ist eine in Dubai registrierte Reisemarke mit geplanter Basis in Abu Dhabi. Suchen Sie aktuelle Airline-Angebote und prüfen Sie Reservierungen online.",
+      tag: "GRALMO air ist eine Verkaufsmarke, keine Airline. Flüge werden von Partner-Airlines durchgeführt, die bei jedem Angebot genannt werden.",
+      operator: "Verkaufsmarke der Ardelis Consulting Limited (Seychellen) · Registernummer 117245 · kein AOC",
       b2: "Reservierungsprüfung",
     },
     mg: { sub: "Geben Sie Ihre GRALMO-Auftragsreferenz und den Nachnamen eines Passagiers ein, um Ihre Reiseroute zu prüfen.", ph: "GRLABCDE" },
@@ -159,6 +169,9 @@ export function localizeDict(lang: Lang, base: Dict): Dict {
   const override = overrides[lang];
   return {
     ...base,
+    holdSec: { ...base.holdSec, ...override.holdSec, ...HOLDS[lang].holdSec },
+    flight: { ...base.flight, ...override.flight, ...HOLDS[lang].flight },
+    pr: { ...base.pr, ...override.pr, ...HOLDS[lang].pr },
     hero: { ...base.hero, ...override.hero },
     dest: { ...base.dest, ...override.dest },
     why: { ...base.why, ...override.why },
