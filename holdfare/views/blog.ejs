@@ -1,0 +1,25 @@
+<%- include('partials-head', { title: tr.blog.index.title, description: tr.blog.index.sub }) %>
+
+<section class="wrap">
+  <h1><%= tr.blog.index.title %></h1>
+  <p class="muted"><%= tr.blog.index.sub %></p>
+
+  <div class="cards">
+    <% (typeof articles !== 'undefined' ? articles : []).forEach(a => { %>
+      <article class="card">
+        <h3><%= a.title %></h3>
+        <p><%= a.desc %></p>
+        <a class="btn" href="/en/blog/<%= a.slug %>"><%= tr.blog.index.read %></a>
+      </article>
+    <% }) %>
+    <% tr.blog.items.forEach(p => { %>
+      <article class="card">
+        <h3><%= p.title %></h3>
+        <p><%= p.desc %></p>
+        <a class="btn" href="/<%= lang %>/blog/<%= p.slug %>"><%= tr.blog.index.read %></a>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials-foot') %>

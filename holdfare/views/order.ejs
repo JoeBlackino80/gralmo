@@ -1,0 +1,228 @@
+<%- include('partials-head', { title: tr.nav.order }) %>
+
+<section class="wrap narrow">
+  <h1><%= tr.nav.order %></h1>
+
+  <% if (errors.length) { %>
+    <div class="result bad"><ul class="errlist">
+      <% errors.forEach(e => { %><li><%= e %></li><% }) %>
+    </ul></div>
+  <% } %>
+
+  <form method="post" action="/<%= lang %>/order" class="form" id="orderForm" novalidate data-err-email2="<%= tr.ord.errEmail2 %>">
+    <fieldset>
+      <label class="inline">
+        <input type="radio" name="trip" value="one" <%= (form.trip ?? 'one') !== 'round' ? 'checked' : '' %>>
+        <%= tr.ord.tripOne %>
+      </label>
+      <label class="inline">
+        <input type="radio" name="trip" value="round" <%= form.trip === 'round' ? 'checked' : '' %>>
+        <%= tr.ord.tripRound %>
+      </label>
+    </fieldset>
+
+    <div class="grid2">
+      <label><%= tr.ord.from %>
+        <input name="from" required maxlength="40" placeholder="<%= tr.search.phF %>" value="<%= form.from ?? '' %>" data-ac autocomplete="off">
+      </label>
+      <label><%= tr.ord.to %>
+        <input name="to" required maxlength="40" placeholder="<%= tr.search.phF %>" value="<%= form.to ?? '' %>" data-ac autocomplete="off">
+      </label>
+      <label><%= tr.ord.depart %>
+        <input name="depart" type="date" required value="<%= form.depart ?? '' %>">
+      </label>
+      <label id="retWrap" hidden><%= tr.ord.ret %>
+        <input name="ret" type="date" value="<%= form.ret ?? '' %>">
+        <small class="muted"><%= tr.ord.retHint %></small>
+      </label>
+    </div>
+
+    <p><button type="button" class="btn ghost" id="searchBtn" data-no-flights="<%= tr.ord.noFlights %>"><%= tr.ord.search %></button></p>
+    <div id="flightBox" class="flightbox"></div>
+    <input type="hidden" name="sourceOfferId" value="<%= form.sourceOfferId ?? '' %>">
+    <input type="hidden" name="flightNo" value="<%= form.flightNo ?? '' %>">
+    <input type="hidden" name="price" value="<%= form.price ?? '' %>">
+    <input type="hidden" name="fromCity" value="<%= form.fromCity ?? '' %>">
+    <input type="hidden" name="toCity" value="<%= form.toCity ?? '' %>">
+    <input type="hidden" name="stops" value="<%= form.stops ?? '' %>">
+    <input type="hidden" name="via" value="<%= form.via ?? '' %>">
+    <input type="hidden" name="aircraft" value="<%= form.aircraft ?? '' %>">
+    <input type="hidden" name="airline" value="<%= form.airline ?? '' %>">
+    <input type="hidden" name="departTime" value="<%= form.departTime ?? '' %>">
+    <input type="hidden" name="durationMinutes" value="<%= form.durationMinutes ?? '' %>">
+    <input type="hidden" name="fromName" value="<%= form.fromName ?? '' %>">
+    <input type="hidden" name="toName" value="<%= form.toName ?? '' %>">
+
+    <div id="returnFlightWrap" hidden>
+      <h3><%= tr.ord.retFlight ?? tr.ord.ret %></h3>
+      <div id="returnFlightBox" class="flightbox"></div>
+      <input type="hidden" name="returnSourceOfferId" value="<%= form.returnSourceOfferId ?? '' %>">
+      <input type="hidden" name="returnFlightNo" value="<%= form.returnFlightNo ?? '' %>">
+      <input type="hidden" name="returnPrice" value="<%= form.returnPrice ?? '' %>">
+      <input type="hidden" name="returnStops" value="<%= form.returnStops ?? '' %>">
+      <input type="hidden" name="returnVia" value="<%= form.returnVia ?? '' %>">
+      <input type="hidden" name="returnAircraft" value="<%= form.returnAircraft ?? '' %>">
+      <input type="hidden" name="returnAirline" value="<%= form.returnAirline ?? '' %>">
+      <input type="hidden" name="returnDepartTime" value="<%= form.returnDepartTime ?? '' %>">
+      <input type="hidden" name="returnDurationMinutes" value="<%= form.returnDurationMinutes ?? '' %>">
+    </div>
+
+    <h3><%= tr.ord.plan %></h3>
+    <p class="muted"><%= tr.ord.choosePlan %></p>
+    <div class="cards">
+      <% plans.forEach(p => { const item = tr.plans.items[p.key]; %>
+        <label class="card plan <%= (form.plan ?? selectedPlan) === p.key ? 'sel' : '' %>">
+          <input type="radio" name="plan" value="<%= p.key %>" <%= (form.plan ?? selectedPlan) === p.key ? 'checked' : '' %>>
+          <h3><%= item.name %></h3>
+          <p class="price"><span class="amount">€<%= p.price %></span> <span class="per"><%= tr.plans.per %></span></p>
+          <p><%= item.desc %></p>
+        </label>
+      <% }) %>
+    </div>
+
+    <p style="margin:14px 0 4px">
+      <button type="button" class="btn ghost" id="hotelToggle">+ <%= tr.ord.packT %></button>
+    </p>
+    <div id="hotelPackWrap" <%= (form.hotelId || form.hCity) ? '' : 'hidden' %>>
+    <h3><%= tr.ord.packT %></h3>
+    <p class="muted"><%= tr.ord.packHint %></p>
+    <div class="grid2">
+      <label><%= tr.ht.city %>
+        <input name="hCity" maxlength="60" value="<%= form.hCity ?? '' %>" autocomplete="off">
+      </label>
+      <span></span>
+      <label><%= tr.ht.checkin %>
+        <input name="hCheckin" type="date" value="<%= form.hCheckin ?? '' %>">
+      </label>
+      <label><%= tr.ht.checkout %>
+        <input name="hCheckout" type="date" value="<%= form.hCheckout ?? '' %>">
+      </label>
+      <label><%= tr.ht.guests %>
+        <input name="hGuests" type="number" min="1" max="9" value="<%= form.hGuests ?? '2' %>">
+      </label>
+      <label><%= tr.ht.rooms %>
+        <input name="hRooms" type="number" min="1" max="4" value="<%= form.hRooms ?? '1' %>">
+      </label>
+    </div>
+    <p><button type="button" class="btn ghost" id="packHotelBtn"
+        data-no-hotels="<%= tr.ht.noHotels %>"
+        data-nights="<%= tr.ht.nights %>"
+        data-per-night="<%= tr.ht.perNight %>"
+        data-total="<%= tr.ht.total %>"
+        data-unavailable="<%= tr.ht.unavailable %>"><%= tr.ht.search %></button></p>
+    <div id="packHotelBox" class="flightbox"></div>
+    <input type="hidden" name="hotelId" value="<%= form.hotelId ?? '' %>">
+
+    <h4><%= tr.ord.packPlanT %></h4>
+    <p class="muted"><%= tr.ord.packPlanHint %></p>
+    <div class="cards">
+      <% hotelPlans.forEach(p => { const item = tr.ht.plans[p.key]; %>
+        <label class="card plan hplan <%= (form.hPlan ?? '7d') === p.key ? 'sel' : '' %>">
+          <input type="radio" name="hPlan" value="<%= p.key %>" <%= (form.hPlan ?? '7d') === p.key ? 'checked' : '' %>>
+          <h3><%= item.name %></h3>
+          <p class="price"><span class="amount">€<%= packPrices[p.key] %></span> <span class="per"><%= tr.plans.per %></span></p>
+          <p><%= item.desc %></p>
+        </label>
+      <% }) %>
+    </div>
+
+    </div>
+
+    <h3><%= tr.ord.paxT ?? tr.ord.paxF %></h3>
+    <p class="muted"><%= tr.ord.paxHint ?? "" %></p>
+    <% const paxList = (Array.isArray(form.pax) && form.pax.length) ? form.pax : [{}]; %>
+    <% const namesMissing = errors.length && errors.includes(tr.ord.errNames) %>
+    <div id="paxRows" style="<%= namesMissing ? 'outline:2px solid #b3261e;outline-offset:8px;border-radius:8px;padding:4px;' : '' %>">
+      <% paxList.slice(0, 9).forEach((px, i) => { %>
+        <div class="paxrow">
+          <span class="paxnr" aria-hidden="true"><%= i + 1 %>.</span>
+          <label><%= tr.ord.paxF %>
+            <input name="pax[<%= i %>][firstName]" required maxlength="60" value="<%= px.firstName ?? '' %>" autocomplete="given-name">
+          </label>
+          <label><%= tr.ord.paxL %>
+            <input name="pax[<%= i %>][lastName]" required maxlength="60" value="<%= px.lastName ?? '' %>" autocomplete="family-name">
+          </label>
+          <label><%= tr.ord.nationality %>
+            <select name="pax[<%= i %>][nationality]" required>
+              <option value="">—</option>
+              <% countries.forEach(([code, name]) => { %>
+                <option value="<%= code %>" <%= px.nationality === code ? 'selected' : '' %>><%= name %></option>
+              <% }) %>
+            </select>
+          </label>
+          <% if (i > 0) { %>
+            <button type="button" class="paxrm" data-rm-pax aria-label="✕">✕</button>
+          <% } %>
+        </div>
+      <% }) %>
+    </div>
+    <p><button type="button" class="btn ghost" id="addPaxBtn" data-add-pax="<%= tr.ord.addPax ?? 'Add traveller' %>" hidden>+ <%= tr.ord.addPax ?? 'Add traveller' %></button></p>
+
+    <div class="grid2">
+      <label><%= tr.ord.email %>
+        <input name="email" type="email" required maxlength="120" value="<%= form.email ?? '' %>" autocomplete="email">
+      </label>
+      <label><%= tr.ord.phone %>
+        <input name="phone" type="tel" maxlength="20" value="<%= form.phone ?? '' %>" autocomplete="tel">
+      </label>
+      <label><%= tr.ord.needBy %>
+        <input name="needBy" type="date" value="<%= form.needBy ?? '' %>">
+        <small class="muted"><%= tr.ord.needByHint %></small>
+      </label>
+      <input type="hidden" name="coupon" value="<%= form.coupon ?? '' %>">
+    </div>
+
+    <input type="hidden" name="formts" value="<%= formTs %>">
+    <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <p id="orderSum" class="note" style="border:1.5px solid #2a3a52;border-radius:10px;padding:10px 14px;font-weight:700;"></p>
+    <p><button class="btn big" type="submit"><%= tr.ord.submit %></button></p>
+    <p class="note">Instant delivery · Verifiable PNR · Money-back guarantee · Secure card &amp; wallet payment</p>
+  </form>
+</section>
+
+<script src="/ac.js?v=1" defer></script>
+<script src="/order.js?v=5" defer></script>
+<script>
+(function () {
+  var done = false, sent = {};
+  function t(ev, field) {
+    try {
+      var d = JSON.stringify({ ev: ev, field: field || null, lang: "<%= lang %>" });
+      if (navigator.sendBeacon) navigator.sendBeacon("/api/track", new Blob([d], { type: "application/json" }));
+      else fetch("/api/track", { method: "POST", headers: { "Content-Type": "application/json" }, body: d, keepalive: true });
+    } catch (e) {}
+  }
+  t("form_view");
+  var f = document.getElementById("orderForm");
+  if (f) {
+    f.addEventListener("input", function (e) {
+      var n = (e.target.name || "").replace(/\[[^\]]*\]/g, "");
+      if (n && !sent[n]) { sent[n] = 1; t("field", n); }
+    }, true);
+    f.addEventListener("submit", function () { done = true; t("submit_click"); });
+  }
+  window.addEventListener("pagehide", function () { if (!done) t("abandon"); });
+  var ht = document.getElementById("hotelToggle");
+  if (ht) ht.addEventListener("click", function () {
+    var w = document.getElementById("hotelPackWrap");
+    if (w) { w.hidden = !w.hidden; ht.textContent = (w.hidden ? "+ " : "− ") + ht.textContent.slice(2); }
+    t(w && !w.hidden ? "hotel_expand" : "hotel_collapse");
+  });
+  var sum = document.getElementById("orderSum");
+  function updSum() {
+    try {
+      var f = document.querySelector("[name=from]"), to = document.querySelector("[name=to]");
+      var plan = document.querySelector("[name=plan]:checked");
+      var card = plan && plan.closest(".card");
+      var amt = card && card.querySelector(".amount");
+      var route = (f && f.value ? f.value : "…") + " → " + (to && to.value ? to.value : "…");
+      if (sum) sum.textContent = route + " · " + (plan ? plan.value : "") + " · " + (amt ? amt.textContent : "");
+    } catch (e) {}
+  }
+  document.addEventListener("input", updSum);
+  document.addEventListener("change", updSum);
+  updSum();
+})();
+</script>
+<%- include('partials-foot') %>

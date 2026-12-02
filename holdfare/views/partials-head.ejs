@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>" dir="<%= rtl ? 'rtl' : 'ltr' %>">
+<head>
+<%
+  const suffix = typeof pathSuffix !== 'undefined' ? pathSuffix : '';
+  const metaTitle = (typeof title !== 'undefined' && title) ? title + ' · HoldFare' : tr.meta.title;
+  const metaDesc = (typeof description !== 'undefined' && description) ? description : tr.meta.desc;
+  const canonical = 'https://holdfare.com/' + lang + suffix;
+  const ogLocale = ({ en: 'en_US', es: 'es_ES', fr: 'fr_FR', pt: 'pt_PT', ar: 'ar_AR' })[lang] || 'en_US';
+%>
+<meta charset="UTF-8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="google-site-verification" content="x_HGLbejQz6WV_Q_PF5UBFWO6rTszEvX-hF7dybe7kE">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= metaTitle %></title>
+<meta name="description" content="<%= metaDesc %>">
+<link rel="canonical" href="<%= canonical %>">
+<% langs.forEach(l => { %><link rel="alternate" hreflang="<%= l %>" href="https://holdfare.com/<%= l %><%= suffix %>">
+<% }) %><link rel="alternate" hreflang="x-default" href="https://holdfare.com/en<%= suffix %>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HoldFare">
+<meta property="og:title" content="<%= metaTitle %>">
+<meta property="og:description" content="<%= metaDesc %>">
+<meta property="og:url" content="<%= canonical %>">
+<meta property="og:image" content="https://holdfare.com/img/og-cover.jpg">
+<meta property="og:locale" content="<%= ogLocale %>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<%= metaTitle %>">
+<meta name="twitter:description" content="<%= metaDesc %>">
+<meta name="twitter:image" content="https://holdfare.com/img/og-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/style.css?v=18">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "<%= company.name %>",
+  "url": "https://holdfare.com/",
+  "email": "<%= company.email %>",
+  "identifier": "<%= company.ico %>",
+  "vatID": "<%= company.dic %>",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "<%= company.street %>",
+    "postalCode": "181 00",
+    "addressLocality": "Praha - Bohnice",
+    "addressCountry": "CZ"
+  }
+}
+</script>
+</head>
+<body>
+<header class="topbar"><strong>72 H · 7 D · 21 D</strong> <em>·</em> <%= tr.hero.badge %></header>
+<header class="site-header">
+  <div class="wrap row">
+    <a class="logo" href="/<%= lang %>/" aria-label="HoldFare">
+      <img src="/logo.svg" alt="HoldFare" width="150" height="37" style="display:block">
+    </a>
+    <nav class="nav">
+      <a href="/<%= lang %>/order" <%- (typeof pathSuffix !== 'undefined' && pathSuffix === '/order') ? 'class="active"' : '' %>><%= tr.nav.flights %></a>
+      <a href="/<%= lang %>/hotels" <%- (typeof pathSuffix !== 'undefined' && pathSuffix === '/hotels') ? 'class="active"' : '' %>><%= tr.nav.hotels %></a>
+      <a href="/<%= lang %>/#how"><%= tr.nav.how %></a>
+      <a href="/<%= lang %>/#faq"><%= tr.nav.faq %></a>
+      <a class="btn" href="/<%= lang %>/order"><%= tr.nav.order %></a>
+    </nav>
+    <div class="langs">
+      <% langs.forEach(l => { %>
+        <a href="/<%= l %><%= typeof pathSuffix !== 'undefined' ? pathSuffix : '' %>" <%- l === lang ? 'class="active"' : '' %> hreflang="<%= l %>"><%= l %></a>
+      <% }) %>
+    </div>
+  </div>
+</header>
+<main>

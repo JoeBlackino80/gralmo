@@ -1,0 +1,171 @@
+import type { DICTS, Lang } from "../i18n";
+
+type Dict = (typeof DICTS)[Lang];
+type Overrides = {
+  hero: Partial<Dict["hero"]>;
+  dest: Partial<Dict["dest"]>;
+  why: Partial<Dict["why"]>;
+  stats: Partial<Dict["stats"]>;
+  cta: Partial<Dict["cta"]>;
+  footer: Partial<Dict["footer"]>;
+  mg: Partial<Dict["mg"]>;
+  x: Partial<Dict["x"]>;
+};
+
+const overrides: Record<Lang, Overrides> = {
+  en: {
+    hero: {
+      badge: "Global flight search",
+      sub: "Search current airline offers, compare operating carriers, aircraft and fares, and verify an existing reservation in one place.",
+    },
+    dest: { badge: "Global search", text: "Explore current airline offers from Abu Dhabi and other airports worldwide." },
+    why: {
+      f1t: "Real offer details",
+      f1: "Operating carrier, flight number, schedule, aircraft and price come from the current provider response.",
+      f3: "Prices use the currency and total supplied for the selected offer — no invented fare bundles.",
+    },
+    stats: { base: "planned home base" },
+    cta: { text: "Enter your GRALMO order reference and a passenger's last name to verify your itinerary." },
+    footer: {
+      tag: "GRALMO air is a Dubai-registered travel brand with a planned Abu Dhabi base. Search current airline offers and verify reservations online.",
+      b2: "Reservation verification",
+    },
+    mg: { sub: "Enter your GRALMO order reference and a passenger's last name to verify your itinerary.", ph: "GRLABCDE" },
+    x: { stSub: "Search current airline schedules. Delays, gates and boarding status are not inferred." },
+  },
+  es: {
+    hero: {
+      badge: "Búsqueda global de vuelos",
+      sub: "Busque ofertas actuales de aerolíneas, compare operadores, aviones y tarifas, y verifique una reserva existente en un solo lugar.",
+    },
+    dest: { badge: "Búsqueda global", text: "Explore ofertas actuales de aerolíneas desde Abu Dabi y otros aeropuertos del mundo." },
+    why: {
+      f1t: "Datos reales de la oferta",
+      f1: "El operador, número de vuelo, horario, avión y precio proceden de la respuesta actual del proveedor.",
+      f3: "Los precios usan la moneda y el total de la oferta seleccionada, sin paquetes tarifarios inventados.",
+    },
+    stats: { base: "base prevista" },
+    cta: { text: "Introduzca su referencia de pedido GRALMO y el apellido de un pasajero para verificar su itinerario." },
+    footer: {
+      tag: "GRALMO air es una marca de viajes registrada en Dubái con una base prevista en Abu Dabi. Busque ofertas actuales y verifique reservas en línea.",
+      b2: "Verificación de reservas",
+    },
+    mg: { sub: "Introduzca su referencia de pedido GRALMO y el apellido de un pasajero para verificar su itinerario.", ph: "GRLABCDE" },
+    x: { stSub: "Consulte horarios actuales de aerolíneas. No se deducen retrasos, puertas ni estados de embarque." },
+  },
+  de: {
+    hero: {
+      badge: "Globale Flugsuche",
+      sub: "Suchen Sie aktuelle Airline-Angebote, vergleichen Sie Betreiber, Flugzeuge und Preise und prüfen Sie bestehende Reservierungen an einem Ort.",
+    },
+    dest: { badge: "Globale Suche", text: "Entdecken Sie aktuelle Airline-Angebote ab Abu Dhabi und anderen Flughäfen weltweit." },
+    why: {
+      f1t: "Echte Angebotsdaten",
+      f1: "Betreibende Airline, Flugnummer, Flugplan, Flugzeug und Preis stammen aus der aktuellen Anbieterantwort.",
+      f3: "Preise verwenden Währung und Gesamtbetrag des gewählten Angebots — keine erfundenen Tarifpakete.",
+    },
+    stats: { base: "geplante Heimatbasis" },
+    cta: { text: "Geben Sie Ihre GRALMO-Auftragsreferenz und den Nachnamen eines Passagiers ein, um Ihre Reiseroute zu prüfen." },
+    footer: {
+      tag: "GRALMO air ist eine in Dubai registrierte Reisemarke mit geplanter Basis in Abu Dhabi. Suchen Sie aktuelle Airline-Angebote und prüfen Sie Reservierungen online.",
+      b2: "Reservierungsprüfung",
+    },
+    mg: { sub: "Geben Sie Ihre GRALMO-Auftragsreferenz und den Nachnamen eines Passagiers ein, um Ihre Reiseroute zu prüfen.", ph: "GRLABCDE" },
+    x: { stSub: "Suchen Sie aktuelle Airline-Flugpläne. Verspätungen, Gates und Boarding-Status werden nicht geschätzt." },
+  },
+  pt: {
+    hero: {
+      badge: "Pesquisa global de voos",
+      sub: "Pesquise ofertas atuais das companhias aéreas, compare operadores, aeronaves e preços e verifique uma reserva existente num só lugar.",
+    },
+    dest: { badge: "Pesquisa global", text: "Explore ofertas atuais das companhias aéreas a partir de Abu Dhabi e de outros aeroportos do mundo." },
+    why: {
+      f1t: "Dados reais da oferta",
+      f1: "Operador, número do voo, horário, aeronave e preço provêm da resposta atual do fornecedor.",
+      f3: "Os preços usam a moeda e o total da oferta selecionada — sem pacotes tarifários inventados.",
+    },
+    stats: { base: "base prevista" },
+    cta: { text: "Introduza a sua referência de pedido GRALMO e o apelido de um passageiro para verificar o itinerário." },
+    footer: {
+      tag: "A GRALMO air é uma marca de viagens registada no Dubai com uma base prevista em Abu Dhabi. Pesquise ofertas atuais e verifique reservas online.",
+      b2: "Verificação de reservas",
+    },
+    mg: { sub: "Introduza a sua referência de pedido GRALMO e o apelido de um passageiro para verificar o itinerário.", ph: "GRLABCDE" },
+    x: { stSub: "Pesquise horários atuais das companhias aéreas. Atrasos, portas e estado de embarque não são deduzidos." },
+  },
+  ru: {
+    hero: {
+      badge: "Глобальный поиск рейсов",
+      sub: "Ищите актуальные предложения авиакомпаний, сравнивайте операторов, самолёты и цены и проверяйте бронирования в одном месте.",
+    },
+    dest: { badge: "Глобальный поиск", text: "Изучайте актуальные предложения авиакомпаний из Абу-Даби и других аэропортов мира." },
+    why: {
+      f1t: "Реальные данные предложения",
+      f1: "Оператор, номер рейса, расписание, самолёт и цена получены из текущего ответа поставщика.",
+      f3: "Цены используют валюту и итоговую сумму выбранного предложения — без выдуманных тарифных пакетов.",
+    },
+    stats: { base: "планируемая база" },
+    cta: { text: "Введите ссылку заказа GRALMO и фамилию пассажира, чтобы проверить маршрут." },
+    footer: {
+      tag: "GRALMO air — зарегистрированный в Дубае туристический бренд с планируемой базой в Абу-Даби. Ищите актуальные предложения и проверяйте бронирования онлайн.",
+      b2: "Проверка бронирования",
+    },
+    mg: { sub: "Введите ссылку заказа GRALMO и фамилию пассажира, чтобы проверить маршрут.", ph: "GRLABCDE" },
+    x: { stSub: "Поиск актуальных расписаний авиакомпаний. Задержки, выходы и статус посадки не предполагаются." },
+  },
+  zh: {
+    hero: {
+      badge: "全球航班搜索",
+      sub: "搜索航空公司当前报价，比较承运人、机型和票价，并在一处验证现有预订。",
+    },
+    dest: { badge: "全球搜索", text: "探索从阿布扎比及全球其他机场出发的航空公司当前报价。" },
+    why: {
+      f1t: "真实报价详情",
+      f1: "承运人、航班号、时刻、机型和价格均来自供应商当前响应。",
+      f3: "价格采用所选报价的币种和总额，不虚构票价套餐。",
+    },
+    stats: { base: "计划主基地" },
+    cta: { text: "输入 GRALMO 订单编号和乘客姓氏，以验证您的行程。" },
+    footer: {
+      tag: "GRALMO air 是注册于迪拜的旅行品牌，计划以阿布扎比为基地。搜索当前航空公司报价并在线验证预订。",
+      b2: "预订验证",
+    },
+    mg: { sub: "输入 GRALMO 订单编号和乘客姓氏，以验证您的行程。", ph: "GRLABCDE" },
+    x: { stSub: "搜索航空公司当前时刻表，不推测延误、登机口或登机状态。" },
+  },
+  ar: {
+    hero: {
+      badge: "بحث عالمي عن الرحلات",
+      sub: "ابحث عن عروض شركات الطيران الحالية، وقارن المشغّلين والطائرات والأسعار، وتحقق من حجز قائم في مكان واحد.",
+    },
+    dest: { badge: "بحث عالمي", text: "استكشف عروض شركات الطيران الحالية من أبوظبي والمطارات الأخرى حول العالم." },
+    why: {
+      f1t: "تفاصيل العرض الفعلية",
+      f1: "يأتي المشغّل ورقم الرحلة والجدول والطائرة والسعر من استجابة المزود الحالية.",
+      f3: "تستخدم الأسعار عملة العرض المختار وإجماليه، دون باقات أسعار مختلقة.",
+    },
+    stats: { base: "القاعدة المخططة" },
+    cta: { text: "أدخل مرجع طلب GRALMO واسم عائلة المسافر للتحقق من مسار الرحلة." },
+    footer: {
+      tag: "GRALMO air علامة سفر مسجلة في دبي ولها قاعدة مخططة في أبوظبي. ابحث عن العروض الحالية وتحقق من الحجوزات عبر الإنترنت.",
+      b2: "التحقق من الحجز",
+    },
+    mg: { sub: "أدخل مرجع طلب GRALMO واسم عائلة المسافر للتحقق من مسار الرحلة.", ph: "GRLABCDE" },
+    x: { stSub: "ابحث في جداول شركات الطيران الحالية. لا نستنتج التأخير أو البوابات أو حالة الصعود." },
+  },
+};
+
+export function localizeDict(lang: Lang, base: Dict): Dict {
+  const override = overrides[lang];
+  return {
+    ...base,
+    hero: { ...base.hero, ...override.hero },
+    dest: { ...base.dest, ...override.dest },
+    why: { ...base.why, ...override.why },
+    stats: { ...base.stats, ...override.stats },
+    cta: { ...base.cta, ...override.cta },
+    footer: { ...base.footer, ...override.footer },
+    mg: { ...base.mg, ...override.mg },
+    x: { ...base.x, ...override.x },
+  };
+}

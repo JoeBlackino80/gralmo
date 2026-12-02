@@ -1,0 +1,189 @@
+<%- include('partials-head', { title: 'B2B partner program for visa & travel agencies', description: 'Wholesale flight and hotel reservation holds for visa agencies. Verified PNR, PDF itinerary, €4.90 per hold. API access for partners.' }) %>
+
+<section class="wrap narrow">
+  <h1>Partner program for visa &amp; travel agencies</h1>
+  <p class="muted">HoldFare supplies <strong>verifiable flight and hotel reservation holds</strong> for visa
+  applications and proof of onward travel. Join our B2B program and issue holds for your clients at
+  wholesale rates — one agency account, monthly invoicing, no per-order checkout.</p>
+
+  <% if (typeof errors !== 'undefined' && errors.length) { %>
+    <div class="result bad"><ul class="errlist">
+      <% errors.forEach(e => { %><li><%= e %></li><% }) %>
+    </ul></div>
+  <% } %>
+  <% if (typeof done !== 'undefined' && done) { %>
+    <div class="result ok">
+      <strong>Request received.</strong> We will review your application and reply within one business day
+      with your partner credentials and rate card.
+    </div>
+  <% } %>
+
+  <h2>Wholesale rates</h2>
+  <div class="cards">
+    <div class="card plan">
+      <h3>Flight hold</h3>
+      <p class="price"><span class="amount">€4.90</span> <span class="per">/ hold</span></p>
+      <p>Any duration — 72 h, 7 days or 21 days. Real PNR verifiable on the airline's website,
+      PDF itinerary with QR code for every passenger.</p>
+    </div>
+    <div class="card plan">
+      <h3>Hotel hold</h3>
+      <p class="price"><span class="amount">€1.90</span> <span class="per">/ hold</span></p>
+      <p>Real hotel booking hold with booking code, property address and phone — suitable for
+      embassy file submission.</p>
+    </div>
+    <div class="card plan">
+      <h3>Flight + hotel pack</h3>
+      <p class="price"><span class="amount">€5.90</span> <span class="per">/ pack</span></p>
+      <p>Complete travel file: onward ticket hold plus matching hotel hold, one reference set,
+      one invoice line.</p>
+    </div>
+  </div>
+
+  <h2>Prepaid volume bundles</h2>
+  <div class="cards">
+    <div class="card plan"><h3>10 holds</h3><p class="price"><span class="amount">€45</span></p><p>€4.50 per hold</p></div>
+    <div class="card plan"><h3>25 holds</h3><p class="price"><span class="amount">€106</span></p><p>€4.24 per hold</p></div>
+    <div class="card plan"><h3>50 holds</h3><p class="price"><span class="amount">€199</span></p><p>€3.98 per hold</p></div>
+    <div class="card plan"><h3>100 holds</h3><p class="price"><span class="amount">€375</span></p><p>€3.75 per hold</p></div>
+  </div>
+  <p class="note">Bundle credits never expire and can be used for any hold type (flight, hotel or pack
+  priced as one credit per item).</p>
+
+  <h2>What your agency gets</h2>
+  <ul class="errlist" style="color:inherit">
+    <li>Partner API key — create holds programmatically from your CRM or order form</li>
+    <li>Web order panel with your agency branding on client e-mails</li>
+    <li>Every hold carries a <strong>real PNR / booking code</strong> checkable at the carrier or hotel</li>
+    <li>PDF itinerary + hotel voucher generated automatically, QR verification page included</li>
+    <li>Monthly invoice with usage report — card payment only for prepaid bundles</li>
+    <li>Dedicated support channel for partner agencies</li>
+  </ul>
+
+  <h2>Partner API — create holds from your system</h2>
+  <p>Approved partners get an API key and can create and check holds programmatically.
+  Holds are created instantly at your wholesale rate — no checkout, no manual work.
+  Every hold returns a <strong>real PNR / booking code</strong> and the client receives the
+  PDF itinerary by e-mail automatically.</p>
+
+  <p class="muted">Base URL <code>https://holdfare.com/api/v1</code> · Auth: header
+  <code>X-Partner-Key: your_key</code> · JSON in/out · 30 requests/minute ·
+  Optional <code>Idempotency-Key</code> header makes retries safe (same key = same hold, no duplicates).</p>
+
+  <h3>Create a flight hold</h3>
+  <pre class="code">curl -X POST https://holdfare.com/api/v1/holds \
+  -H "X-Partner-Key: your_key" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: your-internal-order-1234" \
+  -d '{
+    "type": "flight",
+    "plan": "72h",             // 72h | 7d | 21d — one price
+    "from": "DXB", "to": "BKK",
+    "depart": "2026-12-05",    // YYYY-MM-DD, +1 to +330 days
+    "passengers": [
+      { "firstName": "Ali", "lastName": "Raza", "nationality": "PK",
+        "email": "client@agency.com", "phone": "+92..." }
+    ],
+    "contactEmail": "client@agency.com"
+  }'</pre>
+  <pre class="code">201 Created
+{
+  "id": "hf_…", "pnr": "X7K2QM", "status": "held",
+  "type": "flight", "plan": "72h", "amount_cents": 490, "currency": "eur",
+  "route": { "from": "DXB", "to": "BKK", "depart": "2026-12-05", "flightNo": "EK388" },
+  "verify_url": "https://holdfare.com/en/verify"
+}</pre>
+
+  <h3>Create a hotel hold</h3>
+  <pre class="code">curl -X POST https://holdfare.com/api/v1/holds \
+  -H "X-Partner-Key: your_key" -H "Content-Type: application/json" \
+  -d '{
+    "type": "hotel", "hPlan": "7d",        // 7d | 14d | 31d
+    "hotel": { "city": "Dubai", "checkin": "2026-12-05",
+               "checkout": "2026-12-12", "rooms": 1, "guests": 2 },
+    "passengers": [ { "firstName": "Ali", "lastName": "Raza", "nationality": "PK" } ],
+    "contactEmail": "client@agency.com"
+  }'</pre>
+  <p class="muted">Omit the hotel <code>id</code> to let the API pick the best available property,
+  or pass <code>"id"</code> from an earlier choice to pin a specific hotel.</p>
+
+  <h3>Flight + hotel pack</h3>
+  <pre class="code">-d '{
+    "type": "pack", "plan": "72h", "hPlan": "7d",
+    "from": "DXB", "to": "BKK", "depart": "2026-12-05",
+    "hotel": { "city": "Bangkok", "checkin": "2026-12-05", "checkout": "2026-12-12" },
+    "passengers": [ { "firstName": "Ali", "lastName": "Raza", "nationality": "PK" } ],
+    "contactEmail": "client@agency.com"
+  }'</pre>
+  <p class="muted">The response contains both <code>pnr</code> (flight) and <code>hotel_code</code> —
+  one reference set for the whole visa file.</p>
+
+  <h3>Check a hold</h3>
+  <pre class="code">curl https://holdfare.com/api/v1/holds/X7K2QM -H "X-Partner-Key: your_key"</pre>
+  <pre class="code">200 OK  { "pnr": "X7K2QM", "status": "held", "plan": "72h", "route": { … } }</pre>
+
+  <h3>Errors</h3>
+  <table class="apitab">
+    <tr><th>Code</th><th>Meaning</th></tr>
+    <tr><td><code>401</code></td><td><code>missing_api_key</code> / <code>invalid_api_key</code> — send a valid X-Partner-Key</td></tr>
+    <tr><td><code>400</code></td><td><code>invalid_plan</code>, <code>invalid_route</code>, <code>invalid_date</code>, <code>passenger_*</code>, <code>invalid_hotel_*</code> — fix the field and retry</td></tr>
+    <tr><td><code>404</code></td><td><code>flight_not_found</code> / <code>hotel_not_found</code> — no availability on this route/date or city</td></tr>
+    <tr><td><code>429</code></td><td><code>rate_limited</code> — slow down (30 req/min)</td></tr>
+    <tr><td><code>502</code></td><td><code>hold_failed</code> — airline could not create the hold; nothing was charged</td></tr>
+  </table>
+
+  <h2>Apply for partner access</h2>
+  <form method="post" action="/<%= lang %>/partners" class="form" novalidate>
+    <div class="grid2">
+      <label>Agency name *
+        <input name="agency" required maxlength="120" value="<%= form.agency ?? '' %>" autocomplete="organization">
+      </label>
+      <label>Country *
+        <input name="country" required maxlength="60" value="<%= form.country ?? '' %>" autocomplete="country-name">
+      </label>
+      <label>Website
+        <input name="website" type="url" maxlength="160" value="<%= form.website ?? '' %>" autocomplete="url">
+      </label>
+      <label>Contact person *
+        <input name="contact" required maxlength="80" value="<%= form.contact ?? '' %>" autocomplete="name">
+      </label>
+      <label>Business e-mail *
+        <input name="email" type="email" required maxlength="120" value="<%= form.email ?? '' %>" autocomplete="email">
+      </label>
+      <label>Phone / WhatsApp
+        <input name="phone" type="tel" maxlength="24" value="<%= form.phone ?? '' %>" autocomplete="tel">
+      </label>
+      <label>Expected monthly volume *
+        <select name="volume" required>
+          <option value="">—</option>
+          <option value="1-10" <%= form.volume === '1-10' ? 'selected' : '' %>>1 – 10 holds / month</option>
+          <option value="10-50" <%= form.volume === '10-50' ? 'selected' : '' %>>10 – 50 holds / month</option>
+          <option value="50-200" <%= form.volume === '50-200' ? 'selected' : '' %>>50 – 200 holds / month</option>
+          <option value="200+" <%= form.volume === '200+' ? 'selected' : '' %>>200+ holds / month</option>
+        </select>
+      </label>
+      <label>Main use case
+        <select name="usecase">
+          <option value="">—</option>
+          <option value="visa" <%= form.usecase === 'visa' ? 'selected' : '' %>>Visa applications</option>
+          <option value="onward" <%= form.usecase === 'onward' ? 'selected' : '' %>>Proof of onward travel</option>
+          <option value="both" <%= form.usecase === 'both' ? 'selected' : '' %>>Both</option>
+        </select>
+      </label>
+    </div>
+    <label>Message
+      <textarea name="message" rows="4" maxlength="2000"><%= form.message ?? '' %></textarea>
+    </label>
+
+    <input type="hidden" name="formts" value="<%= formTs %>">
+    <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <p><button class="btn big" type="submit">Request partner account</button></p>
+  </form>
+
+  <p class="note">We review every application manually. Access is granted only to registered travel,
+  visa and relocation agencies; holds are reservation placeholders, not issued flight tickets —
+  the same terms as our retail service apply.</p>
+</section>
+
+<%- include('partials-foot') %>

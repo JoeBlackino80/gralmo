@@ -1,0 +1,46 @@
+<%- include('partials-head', { title: tr.verify.title }) %>
+
+<section class="wrap narrow">
+  <h1><%= tr.verify.title %></h1>
+  <p class="muted"><%= tr.verify.sub %></p>
+
+  <form method="post" action="/<%= lang %>/verify" class="form">
+    <label>
+      <%= tr.verify.pnr %>
+      <input name="pnr" required maxlength="8" value="<%= form.pnr ?? '' %>" autocomplete="off">
+    </label>
+    <label>
+      <%= tr.verify.lastName %>
+      <input name="lastName" required maxlength="60" value="<%= form.lastName ?? '' %>" autocomplete="off">
+    </label>
+    <button class="btn" type="submit"><%= tr.verify.btn %></button>
+  </form>
+
+  <% if (result) { %>
+    <div class="result <%= result.ok ? 'ok' : 'bad' %>">
+      <% if (result.ok && result.kind === 'flight') { const d = result.data; %>
+        <p><strong><%= d.pnr %></strong> — <%= d.status %></p>
+        <p><strong>GRALMO Air</strong> · Flight <strong><%= d.gralmoFlightNo %></strong></p>
+        <p>
+          <%= d.from %> → <%= d.to %> ·
+          <%= new Date(d.holdUntil).toLocaleString(lang, { hour12: false }) %> ·
+          €<%= d.total %> · pax <%= d.pax %>
+        </p>
+        <p>
+          <a href="https://gralmo.com/verify/?ref=<%= encodeURIComponent(d.pnr) %>&amp;lastName=<%= encodeURIComponent(form.lastName) %>">Verify directly at gralmo.com/verify</a>
+        </p>
+      <% } else if (result.ok && result.kind === 'hotel') { const d = result.data; %>
+        <p><strong><%= d.code %></strong> — <%= d.status %></p>
+        <p>
+          <% if (d.hotel) { %><%= d.hotel.name %> · <%= d.hotel.city %><% } %>
+          <% if (d.checkin && d.checkout) { %> · <%= d.checkin %> → <%= d.checkout %><% } %>
+          <% if (d.holdUntil) { %> · <%= new Date(d.holdUntil).toLocaleString(lang, { hour12: false }) %><% } %>
+        </p>
+      <% } else { %>
+        <p>Not found. Check the reference and the last name.</p>
+      <% } %>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials-foot') %>

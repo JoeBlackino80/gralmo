@@ -1,0 +1,54 @@
+<%- include('partials-head', { title: 'Privacy' }) %>
+
+<article class="wrap prose">
+  <h1>Privacy</h1>
+  <p class="muted">Last updated: November 2026</p>
+
+  <h2>1. Data controller</h2>
+  <p><%= company.name %>, <%= company.street %>, <%= company.city %>, <%= company.country %>, IČO <%= company.ico %>. Contact: <a href="mailto:<%= helpEmail %>"><%= helpEmail %>.</p>
+  <p>We process personal data in line with the EU General Data Protection Regulation (GDPR) and Czech Act No. 110/2019 Coll.</p>
+
+  <h2>2. What we collect</h2>
+  <ul>
+    <li><strong>Traveller data</strong> entered in the order form: first name, last name, nationality, e-mail address, optional phone number.</li>
+    <li><strong>Trip data</strong>: route and dates for flight holds; city, property, dates, room and guest count for hotel holds.</li>
+    <li><strong>Order record</strong>: the booking reference, hold length, price and order status.</li>
+    <li><strong>Payment data</strong>: the payment record processed by Stripe (we never see or store card numbers).</li>
+    <li><strong>Technical log</strong>: standard server access log (IP address, time, page, browser) used for security and troubleshooting; it is not used for profiling.</li>
+    <li><strong>Anonymous first-party attribution</strong>: a random browser identifier, first and most recent visit source, campaign, referring domain and landing page. This identifier is stored in your browser's localStorage. Page-view events are stored separately from traveller and payment details. When you submit an order, its first and most recent source are stored with the order for aggregate sales reporting.</li>
+  </ul>
+  <p>We do not use tracking cookies, third-party analytics or advertising trackers. The attribution collector does not read or transmit the values you enter in order forms. Clearing this site's browser storage removes the random identifier from your browser.</p>
+
+  <h2>3. Purposes and legal bases</h2>
+  <ul>
+    <li><strong>Creating and holding the reservation</strong> – performance of the contract (Art. 6(1)(b) GDPR).</li>
+    <li><strong>Delivering confirmations and answering verification requests</strong> from you or authorities – performance of the contract and legitimate interest (Art. 6(1)(b), (f)).</li>
+    <li><strong>Processing payment</strong> – performance of the contract (Art. 6(1)(b)).</li>
+    <li><strong>Accounting and tax records</strong> (we are a VAT payer) – legal obligation (Art. 6(1)(c)).</li>
+    <li><strong>Security logging</strong> – legitimate interest (Art. 6(1)(f)).</li>
+    <li><strong>Measuring aggregate visits, orders and revenue by acquisition source</strong> – legitimate interest in understanding and improving our service (Art. 6(1)(f)).</li>
+  </ul>
+
+  <h2>4. Who receives your data</h2>
+  <ul>
+    <li>The <strong>airline</strong> (flight hold) or <strong>property</strong> (hotel hold) that maintains the reservation – the traveller's details as entered (name and nationality).</li>
+    <li><strong>Stripe</strong> – payment processing (card payments only).</li>
+    <li><strong>Our hosting and e-mail providers</strong> – solely as processors under contract, within the EU where applicable.</li>
+  </ul>
+  <p>Reservation data is never published, never sold, and never placed in files accessible from the web.</p>
+
+  <h2>5. Retention</h2>
+  <p>Reservation and order records are kept for the statutory accounting period (10 years for tax documents under Czech law) and then deleted. Server access logs are kept for a maximum of 12 months.</p>
+
+  <h2>6. Your rights</h2>
+  <p>Under the GDPR you have the right of access, rectification, erasure, restriction of processing, data portability, and objection. Write to <a href="mailto:<%= helpEmail %>"><%= helpEmail %></a> from the e-mail address used in the order; we respond within 30 days. Note that order data tied to an issued invoice cannot be deleted before the end of the statutory retention period.</p>
+  <p>You may lodge a complaint with the Czech Office for Personal Data Protection (ÚOOÚ, www.uoou.cz).</p>
+
+  <h2>7. Security</h2>
+  <p>Data is transmitted over HTTPS, stored on servers with restricted access, and credentials/secrets are kept outside the publicly served web files. Card data never touches our server – it is handled entirely by Stripe.</p>
+
+  <h2>8. Changes</h2>
+  <p>If we change this policy, the updated version is published on this page with a new revision date. Material changes are announced by e-mail to customers with an active order.</p>
+</article>
+
+<%- include('partials-foot') %>

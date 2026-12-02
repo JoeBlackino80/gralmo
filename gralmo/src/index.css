@@ -1,0 +1,87 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-night-950 antialiased;
+  font-family: "Manrope", "Noto Sans Arabic", "Noto Sans SC", ui-sans-serif,
+    system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: "Sora", "Noto Sans Arabic", "Noto Sans SC", ui-sans-serif,
+    system-ui, sans-serif;
+}
+
+/* Jemná nočná obloha pre hero sekcie */
+.sky-gradient {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(61, 126, 246, 0.35), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(39, 94, 235, 0.25), transparent 55%),
+    linear-gradient(180deg, #0b1230 0%, #101a45 55%, #1f388a 100%);
+}
+
+.card {
+  @apply rounded-2xl border border-night-100 bg-white shadow-sm;
+}
+
+.input {
+  @apply w-full rounded-xl border border-night-200 bg-white px-4 py-3 text-sm font-medium
+    text-night-950 placeholder:text-night-400 outline-none transition
+    focus:border-night-500 focus:ring-2 focus:ring-night-200;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-night-700 px-6 py-3
+    text-sm font-bold text-white transition hover:bg-night-600 active:scale-[0.98]
+    disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-night-200 bg-white
+    px-6 py-3 text-sm font-bold text-night-800 transition hover:border-night-400
+    hover:bg-night-50 active:scale-[0.98];
+}
+
+.badge {
+  @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}

@@ -1,0 +1,106 @@
+<%- include('partials-head', { title: tr.ht.title, description: tr.ht.sub }) %>
+
+<section class="wrap narrow">
+  <h1><%= tr.ht.title %></h1>
+  <p class="muted"><%= tr.ht.sub %></p>
+
+  <% if (errors.length) { %>
+    <div class="result bad"><ul class="errlist">
+      <% errors.forEach(e => { %><li><%= e %></li><% }) %>
+    </ul></div>
+  <% } %>
+
+  <form method="post" action="/<%= lang %>/hotels" class="form" id="hotelForm" novalidate>
+    <div class="grid2">
+      <label><%= tr.ht.city %>
+        <input name="city" required maxlength="60" value="<%= form.city ?? '' %>" autocomplete="off">
+      </label>
+      <span></span>
+      <label><%= tr.ht.checkin %>
+        <input name="checkin" type="date" required value="<%= form.checkin ?? '' %>">
+      </label>
+      <label><%= tr.ht.checkout %>
+        <input name="checkout" type="date" required value="<%= form.checkout ?? '' %>">
+      </label>
+      <label><%= tr.ht.guests %>
+        <input name="guests" type="number" min="1" max="9" required value="<%= form.guests ?? '2' %>">
+      </label>
+      <label><%= tr.ht.rooms %>
+        <input name="rooms" type="number" min="1" max="4" required value="<%= form.rooms ?? '1' %>">
+      </label>
+    </div>
+
+    <p><button type="button" class="btn ghost" id="hotelSearchBtn"
+        data-no-hotels="<%= tr.ht.noHotels %>"
+        data-nights="<%= tr.ht.nights %>"
+        data-per-night="<%= tr.ht.perNight %>"
+        data-total="<%= tr.ht.total %>"
+        data-unavailable="<%= tr.ht.unavailable %>"><%= tr.ht.search %></button></p>
+    <div id="hotelBox" class="flightbox"></div>
+
+    <input type="hidden" name="hotelId" value="<%= form.hotelId ?? '' %>">
+    <input type="hidden" name="hotelName" value="<%= form.hotelName ?? '' %>">
+    <input type="hidden" name="hotelCity" value="<%= form.hotelCity ?? '' %>">
+    <input type="hidden" name="hotelStars" value="<%= form.hotelStars ?? '' %>">
+    <input type="hidden" name="hotelPrice" value="<%= form.hotelPrice ?? '' %>">
+    <input type="hidden" name="hotelTotal" value="<%= form.hotelTotal ?? '' %>">
+
+    <h3><%= tr.ht.plan %></h3>
+    <p class="muted"><%= tr.ht.planHint %></p>
+    <div class="cards">
+      <% hotelPlans.forEach(p => { const item = tr.ht.plans[p.key]; %>
+        <label class="card plan <%= (form.plan ?? '7d') === p.key ? 'sel' : '' %>">
+          <input type="radio" name="plan" value="<%= p.key %>" <%= (form.plan ?? '7d') === p.key ? 'checked' : '' %>>
+          <h3><%= item.name %></h3>
+          <p class="price"><span class="amount" data-full="<%= p.price %>" data-pack="<%= packPrices[p.key] %>">€<%= p.price %></span> <span class="per"><%= tr.plans.per %></span></p>
+          <p><%= item.desc %></p>
+        </label>
+      <% }) %>
+    </div>
+    <p class="note holdwarn packnote" id="packApplied" hidden><%= tr.ht.packApplied %></p>
+    <p class="note holdwarn"><%= tr.ht.planNote %></p>
+
+    <div class="grid2">
+      <label><%= tr.ht.paxF %>
+        <input name="firstName" required maxlength="60" value="<%= form.firstName ?? '' %>" autocomplete="given-name">
+      </label>
+      <label><%= tr.ht.paxL %>
+        <input name="lastName" required maxlength="60" value="<%= form.lastName ?? '' %>" autocomplete="family-name">
+      </label>
+      <label><%= tr.ht.nationality %>
+        <select name="nationality" required>
+          <option value="">—</option>
+          <% countries.forEach(([code, name]) => { %>
+            <option value="<%= code %>" <%= form.nationality === code ? 'selected' : '' %>><%= name %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label><%= tr.ht.email %>
+        <input name="email" type="email" required maxlength="120" value="<%= form.email ?? '' %>" autocomplete="email">
+      </label>
+      <label><%= tr.ht.email2 %>
+        <input name="email2" type="email" required maxlength="120" value="<%= form.email2 ?? '' %>" autocomplete="off">
+      </label>
+      <label><%= tr.ht.phone %>
+        <input name="phone" type="tel" maxlength="20" value="<%= form.phone ?? '' %>" autocomplete="tel">
+      </label>
+      <label><%= tr.ht.flightPnr %>
+        <input name="flightPnr" maxlength="8" style="text-transform:uppercase" value="<%= form.flightPnr ?? '' %>" autocomplete="off">
+        <small class="muted"><%= tr.ht.flightPnrHint %></small>
+      </label>
+      <label>Partner code
+        <input name="coupon" maxlength="40" style="text-transform:uppercase" value="<%= form.coupon ?? '' %>" autocomplete="off">
+        <small class="muted">Partners only · wholesale €1.90 / hold (optional)</small>
+      </label>
+    </div>
+
+    <input type="hidden" name="formts" value="<%= formTs %>">
+    <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <p><button class="btn big" type="submit"><%= tr.ht.submit %></button></p>
+    <p class="note">Instant confirmation · Verifiable booking · Money-back guarantee · Secure card &amp; wallet payment</p>
+  </form>
+</section>
+
+<script src="/hotels.js?v=2" defer></script>
+<%- include('partials-foot') %>

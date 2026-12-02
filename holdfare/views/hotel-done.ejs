@@ -1,0 +1,33 @@
+<%- include('partials-head', { title: tr.ht.doneT }) %>
+
+<section class="wrap narrow">
+  <div class="result <%= hold.pending ? '' : 'ok' %>">
+    <h1><%= tr.ht.doneT %></h1>
+    <% if (hold.pending) { %>
+      <p><%= tr.ht.procTxt %></p>
+      <p class="muted">€<%= hold.price %></p>
+    <% } else { %>
+      <p><%= tr.ht.doneCode %></p>
+      <p class="pnr"><%= hold.code %></p>
+      <p>
+        <strong><%= hold.hotelName %></strong> · <%= hold.hotelCity %><br>
+        <%= hold.checkin %> → <%= hold.checkout %> · <%= hold.rooms %>× <%= tr.ht.rooms %>
+      </p>
+      <p><%= tr.ht.heldUntil %> <strong><%= new Date(hold.holdUntil).toLocaleString(lang, { hour12: false }) %></strong></p>
+      <% if (hold.pack) { %>
+        <p><span style="text-decoration:line-through" class="muted">€<%= hold.fullPrice %></span>
+          → <strong>€<%= hold.price %></strong> · <%= tr.ht.packBadge %></p>
+      <% } else { %>
+        <p class="muted">€<%= hold.price %> · <%= tr.ht.paidBadge %></p>
+      <% } %>
+    <% } %>
+  </div>
+
+  <div class="result bad">
+    <p style="margin:0"><%= tr.ht.planNote %></p>
+  </div>
+
+  <p style="margin-top:18px"><a href="/<%= lang %>/verify"><%= tr.ht.verifyHint %></a></p>
+</section>
+
+<%- include('partials-foot') %>

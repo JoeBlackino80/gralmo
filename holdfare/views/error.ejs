@@ -1,0 +1,9 @@
+<%- include('partials-head', { title: typeof title !== 'undefined' ? title : 'Error' }) %>
+
+<section class="wrap narrow">
+  <h1><%= typeof title !== 'undefined' ? title : 'Error' %></h1>
+  <p class="muted"><%= typeof message !== 'undefined' ? message : '' %></p>
+  <p><a class="btn" href="/<%= lang %>/"><%= tr.cf?.home ?? 'Home' %></a></p>
+</section>
+
+<%- include('partials-foot') %>

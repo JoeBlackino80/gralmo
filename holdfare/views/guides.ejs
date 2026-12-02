@@ -1,0 +1,18 @@
+<%- include('partials-head', { title: tr.guides.index.title, description: tr.guides.index.sub }) %>
+
+<section class="wrap">
+  <h1><%= tr.guides.index.title %></h1>
+  <p class="muted"><%= tr.guides.index.sub %></p>
+
+  <div class="cards">
+    <% tr.guides.items.forEach(g => { %>
+      <article class="card">
+        <h3><%= g.title %></h3>
+        <p><%= g.desc %></p>
+        <a class="btn" href="/<%= lang %>/guides/<%= g.slug %>"><%= tr.guides.index.read %></a>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials-foot') %>

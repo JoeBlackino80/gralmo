@@ -1,0 +1,236 @@
+import type { Lang } from "../i18n";
+
+const en = {
+  loading: "Searching current airline offers…",
+  providerMissing: "Live flight search is not configured yet. No offers are shown.",
+  searchError: "Current offers could not be loaded. Please try again.",
+  checkedAt: "Provider data checked {t}.",
+  operatedBy: "Operated by {airline}",
+  aircraftTbc: "Aircraft to be confirmed",
+  aircraftNote: "Planned aircraft; subject to change",
+  unavailable: "This offer is not currently bookable.",
+  providerFare: "Current airline offer",
+  stops: "{n} stops",
+  holdTerms: "Hold availability and the payment deadline are set by the airline offer.",
+  noHold: "This airline offer does not support a hold.",
+  reference: "GRALMO order reference",
+  airlinePnr: "Airline booking reference (PNR)",
+  qr: "Scan to verify this reservation on gralmo.com. This is not a boarding pass.",
+  bornOn: "Date of birth",
+  title: "Title",
+  gender: "Gender",
+  mr: "Mr",
+  ms: "Ms",
+  male: "Male",
+  female: "Female",
+  creating: "Creating airline hold…",
+  failed: "The airline hold could not be created. No reservation was confirmed.",
+  scheduleTitle: "Current airline schedules",
+  scheduleSub: "Schedule information comes from the current provider response. No live operational status, delay or gate is inferred.",
+};
+
+type ProviderDict = typeof en;
+
+const es: ProviderDict = {
+  loading: "Buscando ofertas actuales de aerolíneas…",
+  providerMissing: "La búsqueda de vuelos en vivo aún no está configurada. No se muestran ofertas.",
+  searchError: "No se pudieron cargar las ofertas actuales. Inténtelo de nuevo.",
+  checkedAt: "Datos del proveedor comprobados {t}.",
+  operatedBy: "Operado por {airline}",
+  aircraftTbc: "Avión pendiente de confirmación",
+  aircraftNote: "Avión previsto; sujeto a cambios",
+  unavailable: "Esta oferta no se puede reservar actualmente.",
+  providerFare: "Oferta actual de la aerolínea",
+  stops: "{n} escalas",
+  holdTerms: "La disponibilidad del bloqueo y el plazo de pago dependen de la oferta de la aerolínea.",
+  noHold: "Esta oferta de aerolínea no admite bloqueo.",
+  reference: "Referencia de pedido GRALMO",
+  airlinePnr: "Localizador de la aerolínea (PNR)",
+  qr: "Escanee para verificar esta reserva en gralmo.com. No es una tarjeta de embarque.",
+  bornOn: "Fecha de nacimiento", title: "Tratamiento", gender: "Sexo", mr: "Sr.", ms: "Sra./Srta.", male: "Hombre", female: "Mujer",
+  creating: "Creando el bloqueo con la aerolínea…",
+  failed: "No se pudo crear el bloqueo. No se confirmó ninguna reserva.",
+  scheduleTitle: "Horarios actuales de aerolíneas",
+  scheduleSub: "Los horarios proceden de la respuesta actual del proveedor. No se deduce ningún estado operativo, retraso o puerta.",
+};
+
+const de: ProviderDict = {
+  loading: "Aktuelle Airline-Angebote werden gesucht…",
+  providerMissing: "Die Live-Flugsuche ist noch nicht eingerichtet. Es werden keine Angebote angezeigt.",
+  searchError: "Aktuelle Angebote konnten nicht geladen werden. Bitte erneut versuchen.",
+  checkedAt: "Anbieterdaten geprüft: {t}.",
+  operatedBy: "Durchgeführt von {airline}",
+  aircraftTbc: "Flugzeug wird noch bestätigt",
+  aircraftNote: "Geplantes Flugzeug; Änderungen vorbehalten",
+  unavailable: "Dieses Angebot ist derzeit nicht buchbar.",
+  providerFare: "Aktuelles Airline-Angebot",
+  stops: "{n} Zwischenstopps",
+  holdTerms: "Hold-Verfügbarkeit und Zahlungsfrist werden durch das Airline-Angebot festgelegt.",
+  noHold: "Dieses Airline-Angebot unterstützt keinen Hold.",
+  reference: "GRALMO-Auftragsreferenz",
+  airlinePnr: "Buchungscode der Airline (PNR)",
+  qr: "Zum Prüfen der Reservierung auf gralmo.com scannen. Dies ist keine Bordkarte.",
+  bornOn: "Geburtsdatum", title: "Anrede", gender: "Geschlecht", mr: "Herr", ms: "Frau", male: "Männlich", female: "Weiblich",
+  creating: "Airline-Hold wird erstellt…",
+  failed: "Der Airline-Hold konnte nicht erstellt werden. Es wurde keine Reservierung bestätigt.",
+  scheduleTitle: "Aktuelle Flugpläne der Airlines",
+  scheduleSub: "Die Flugplandaten stammen aus der aktuellen Anbieterantwort. Betriebsstatus, Verspätungen und Gates werden nicht geschätzt.",
+};
+
+const pt: ProviderDict = {
+  loading: "A pesquisar ofertas atuais das companhias aéreas…",
+  providerMissing: "A pesquisa de voos em direto ainda não está configurada. Não são apresentadas ofertas.",
+  searchError: "Não foi possível carregar as ofertas atuais. Tente novamente.",
+  checkedAt: "Dados do fornecedor verificados em {t}.",
+  operatedBy: "Operado por {airline}",
+  aircraftTbc: "Aeronave a confirmar",
+  aircraftNote: "Aeronave prevista; sujeita a alteração",
+  unavailable: "Esta oferta não está atualmente disponível para reserva.",
+  providerFare: "Oferta atual da companhia aérea",
+  stops: "{n} escalas",
+  holdTerms: "A disponibilidade de hold e o prazo de pagamento são definidos pela oferta da companhia aérea.",
+  noHold: "Esta oferta não permite hold.",
+  reference: "Referência do pedido GRALMO",
+  airlinePnr: "Localizador da companhia aérea (PNR)",
+  qr: "Leia para verificar esta reserva em gralmo.com. Não é um cartão de embarque.",
+  bornOn: "Data de nascimento", title: "Tratamento", gender: "Género", mr: "Sr.", ms: "Sra.", male: "Masculino", female: "Feminino",
+  creating: "A criar o hold junto da companhia aérea…",
+  failed: "Não foi possível criar o hold. Nenhuma reserva foi confirmada.",
+  scheduleTitle: "Horários atuais das companhias aéreas",
+  scheduleSub: "Os horários provêm da resposta atual do fornecedor. Não se deduz estado operacional, atraso ou porta.",
+};
+
+const ru: ProviderDict = {
+  loading: "Ищем актуальные предложения авиакомпаний…",
+  providerMissing: "Поиск реальных рейсов ещё не настроен. Предложения не отображаются.",
+  searchError: "Не удалось загрузить актуальные предложения. Повторите попытку.",
+  checkedAt: "Данные поставщика проверены: {t}.",
+  operatedBy: "Выполняет {airline}",
+  aircraftTbc: "Тип самолёта будет подтверждён",
+  aircraftNote: "Планируемый самолёт; возможны изменения",
+  unavailable: "Это предложение сейчас недоступно для бронирования.",
+  providerFare: "Актуальное предложение авиакомпании",
+  stops: "Пересадок: {n}",
+  holdTerms: "Доступность холда и срок оплаты определяются предложением авиакомпании.",
+  noHold: "Это предложение авиакомпании не поддерживает холд.",
+  reference: "Внутренняя ссылка заказа GRALMO",
+  airlinePnr: "Код бронирования авиакомпании (PNR)",
+  qr: "Отсканируйте для проверки бронирования на gralmo.com. Это не посадочный талон.",
+  bornOn: "Дата рождения", title: "Обращение", gender: "Пол", mr: "Г-н", ms: "Г-жа", male: "Мужской", female: "Женский",
+  creating: "Создаём холд у авиакомпании…",
+  failed: "Не удалось создать холд. Бронирование не подтверждено.",
+  scheduleTitle: "Актуальные расписания авиакомпаний",
+  scheduleSub: "Расписание получено из текущего ответа поставщика. Операционный статус, задержки и выходы не предполагаются.",
+};
+
+const zh: ProviderDict = {
+  loading: "正在搜索航空公司当前报价…",
+  providerMissing: "实时航班搜索尚未配置，因此不显示任何报价。",
+  searchError: "无法加载当前报价，请重试。",
+  checkedAt: "供应商数据检查时间：{t}。",
+  operatedBy: "由 {airline} 承运",
+  aircraftTbc: "机型待确认",
+  aircraftNote: "计划机型，可能调整",
+  unavailable: "此报价目前无法预订。",
+  providerFare: "航空公司当前报价",
+  stops: "{n} 次中转",
+  holdTerms: "保留资格和付款期限以航空公司报价为准。",
+  noHold: "此航空公司报价不支持保留。",
+  reference: "GRALMO 订单编号",
+  airlinePnr: "航空公司订座编号（PNR）",
+  qr: "扫码在 gralmo.com 验证此预订。这不是登机牌。",
+  bornOn: "出生日期", title: "称谓", gender: "性别", mr: "先生", ms: "女士", male: "男", female: "女",
+  creating: "正在向航空公司创建保留订单…",
+  failed: "无法创建航空公司保留订单，未确认任何预订。",
+  scheduleTitle: "航空公司当前时刻表",
+  scheduleSub: "时刻信息来自供应商当前响应，不推测实时运行状态、延误或登机口。",
+};
+
+const ar: ProviderDict = {
+  loading: "جارٍ البحث عن عروض شركات الطيران الحالية…",
+  providerMissing: "البحث المباشر عن الرحلات غير مهيأ بعد، لذلك لا تظهر أي عروض.",
+  searchError: "تعذر تحميل العروض الحالية. يرجى المحاولة مجدداً.",
+  checkedAt: "تم التحقق من بيانات المزود في {t}.",
+  operatedBy: "تشغّلها {airline}",
+  aircraftTbc: "سيتم تأكيد نوع الطائرة",
+  aircraftNote: "الطائرة المخططة؛ قابلة للتغيير",
+  unavailable: "هذا العرض غير متاح للحجز حالياً.",
+  providerFare: "عرض شركة الطيران الحالي",
+  stops: "{n} محطات توقف",
+  holdTerms: "يحدد عرض شركة الطيران إمكانية التعليق والموعد النهائي للدفع.",
+  noHold: "لا يدعم عرض شركة الطيران هذا التعليق.",
+  reference: "مرجع طلب GRALMO",
+  airlinePnr: "مرجع حجز شركة الطيران (PNR)",
+  qr: "امسح الرمز للتحقق من الحجز على gralmo.com. هذه ليست بطاقة صعود.",
+  bornOn: "تاريخ الميلاد", title: "اللقب", gender: "الجنس", mr: "السيد", ms: "السيدة", male: "ذكر", female: "أنثى",
+  creating: "جارٍ إنشاء التعليق لدى شركة الطيران…",
+  failed: "تعذر إنشاء التعليق لدى شركة الطيران. لم يتم تأكيد أي حجز.",
+  scheduleTitle: "جداول شركات الطيران الحالية",
+  scheduleSub: "معلومات الجدول من استجابة المزود الحالية، ولا نستنتج الحالة التشغيلية أو التأخير أو البوابة.",
+};
+
+interface ProviderPartialDict {
+  partialFailure: string;
+  partialReference: string;
+  separateOrders: string;
+  partnerPaidTitle: string;
+  partnerPaidNote: string;
+}
+
+const partialDictionaries: Record<Lang, ProviderPartialDict> = {
+  en: {
+    partialFailure: "The airline may have created this order, but saving the confirmation failed. Do not submit again before support verifies its status.",
+    partialReference: "Recovery details: {ids}",
+    separateOrders: "Outbound and return offers are booked as separate one-way orders. Each confirmed order has its own GRALMO reference and airline PNR; no combined round-trip PNR is promised.",
+    partnerPaidTitle: "Booking partner payment confirmed",
+    partnerPaidNote: "The booking partner service fee has been paid. No bank transfer to GRALMO is required.",
+  },
+  es: {
+    partialFailure: "La aerolínea puede haber creado este pedido, pero no se pudo guardar la confirmación. No lo envíe de nuevo antes de que soporte verifique su estado.",
+    partialReference: "Datos de recuperación: {ids}",
+    separateOrders: "Las ofertas de ida y vuelta se reservan como pedidos de solo ida independientes. Cada pedido confirmado tiene su propia referencia GRALMO y PNR de aerolínea; no se promete un PNR combinado.",
+    partnerPaidTitle: "Pago del socio de reservas confirmado",
+    partnerPaidNote: "La tasa de servicio del socio de reservas ha sido pagada. No es necesario realizar ninguna transferencia bancaria a GRALMO.",
+  },
+  de: {
+    partialFailure: "Die Airline hat diesen Auftrag möglicherweise erstellt, aber die Bestätigung konnte nicht gespeichert werden. Nicht erneut senden, bevor der Support den Status geprüft hat.",
+    partialReference: "Wiederherstellungsdaten: {ids}",
+    separateOrders: "Hin- und Rückflug werden als separate One-way-Aufträge gebucht. Jeder bestätigte Auftrag erhält eine eigene GRALMO-Referenz und Airline-PNR; keine gemeinsame Hin- und Rückflug-PNR.",
+    partnerPaidTitle: "Zahlung des Buchungspartners bestätigt",
+    partnerPaidNote: "Die Servicegebühr des Buchungspartners wurde bezahlt. Eine Banküberweisung an GRALMO ist nicht erforderlich.",
+  },
+  pt: {
+    partialFailure: "A companhia aérea pode ter criado este pedido, mas não foi possível guardar a confirmação. Não envie novamente antes de o apoio verificar o estado.",
+    partialReference: "Dados de recuperação: {ids}",
+    separateOrders: "As ofertas de ida e volta são reservadas como pedidos de só ida separados. Cada pedido confirmado tem a sua própria referência GRALMO e PNR da companhia aérea; não é prometido um PNR combinado.",
+    partnerPaidTitle: "Pagamento do parceiro de reservas confirmado",
+    partnerPaidNote: "A taxa de serviço do parceiro de reservas foi paga. Não é necessária qualquer transferência bancária para a GRALMO.",
+  },
+  ru: {
+    partialFailure: "Авиакомпания могла создать этот заказ, но подтверждение не сохранилось. Не отправляйте повторно, пока поддержка не проверит статус.",
+    partialReference: "Данные для восстановления: {ids}",
+    separateOrders: "Предложения туда и обратно бронируются как отдельные заказы в один конец. У каждого подтверждённого заказа своя ссылка GRALMO и PNR авиакомпании; общий PNR на весь маршрут не обещается.",
+    partnerPaidTitle: "Платёж партнёра по бронированию подтверждён",
+    partnerPaidNote: "Сервисный сбор партнёра по бронированию оплачен. Банковский перевод GRALMO не требуется.",
+  },
+  zh: {
+    partialFailure: "航空公司可能已创建此订单，但确认信息保存失败。在客服核实状态前，请勿再次提交。",
+    partialReference: "恢复信息：{ids}",
+    separateOrders: "去程和回程报价将作为独立的单程订单预订。每个已确认订单都有各自的 GRALMO 编号和航空公司 PNR，不承诺合并的往返 PNR。",
+    partnerPaidTitle: "预订合作伙伴付款已确认",
+    partnerPaidNote: "预订合作伙伴的服务费已支付，无需向 GRALMO 进行银行转账。",
+  },
+  ar: {
+    partialFailure: "ربما أنشأت شركة الطيران هذا الطلب، لكن تعذر حفظ التأكيد. لا ترسل مجدداً قبل أن يتحقق الدعم من الحالة.",
+    partialReference: "بيانات الاسترداد: {ids}",
+    separateOrders: "يتم حجز عروض الذهاب والعودة كطلبين منفصلين لاتجاه واحد. لكل طلب مؤكد مرجع GRALMO ومرجع PNR خاص به من شركة الطيران؛ لا نعد بمرجع PNR موحد للرحلة الكاملة.",
+    partnerPaidTitle: "تم تأكيد دفع شريك الحجز",
+    partnerPaidNote: "تم دفع رسوم خدمة شريك الحجز. لا يلزم إجراء أي تحويل مصرفي إلى GRALMO.",
+  },
+};
+
+const dictionaries: Record<Lang, ProviderDict> = { en, es, de, pt, ru, zh, ar };
+export const providerCopy = (lang: Lang): ProviderDict & ProviderPartialDict => ({
+  ...dictionaries[lang],
+  ...partialDictionaries[lang],
+});

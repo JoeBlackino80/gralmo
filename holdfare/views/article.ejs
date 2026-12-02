@@ -1,0 +1,20 @@
+<%- include('partials-head', { title: article.title, description: article.desc }) %>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    <% article.faq.forEach((f, i) => { %>{ "@type": "Question", "name": "<%= f.q.replace(/"/g, '&quot;') %>", "acceptedAnswer": { "@type": "Answer", "text": "<%= f.a.replace(/"/g, '&quot;') %>" } }<%- i < article.faq.length - 1 ? ',' : '' %>
+    <% }) %>
+  ]
+}
+</script>
+
+<section class="wrap narrow prose">
+  <p class="muted"><a href="/<%= lang %>/blog"><%= tr.blog.index.title %></a> · <%= article.cat %></p>
+  <h1><%= article.h1 %></h1>
+  <%- article.body %>
+  <p style="margin-top:36px"><a class="btn" href="/<%= lang %>/order"><%= tr.nav.order %></a></p>
+</section>
+
+<%- include('partials-foot') %>

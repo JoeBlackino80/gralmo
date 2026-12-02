@@ -1,0 +1,33 @@
+<%- include('partials-head', { title: tr.nav.order }) %>
+
+<section class="wrap narrow">
+  <% if (order.status === 'held') { %>
+    <div class="result ok">
+      <h1><%= tr.ord.heldT %></h1>
+      <p><%= tr.ord.heldTxt %></p>
+      <p class="pnr"><%= order.pnr %></p>
+      <% if (order.hotel_code) { %>
+        <p><%= tr.ord.heldHotel %> <strong class="pnr"><%= order.hotel_code %></strong></p>
+      <% } %>
+      <p class="muted">€<%= (Number(order.amount_cents) / 100).toFixed(2) %></p>
+    </div>
+  <% } else if (order.status === 'refunded') { %>
+    <div class="result bad">
+      <h1><%= tr.ord.refundedT %></h1>
+      <p><%= tr.ord.refundedTxt %></p>
+      <p><a href="mailto:<%= helpEmail %>"><%= helpEmail %></a></p>
+    </div>
+  <% } else { %>
+    <div class="result ok">
+      <h1><%= tr.ord.pendingT %></h1>
+      <p><%= tr.ord.pendingTxt %></p>
+      <p class="muted">€<%= (Number(order.amount_cents) / 100).toFixed(2) %></p>
+    </div>
+  <% } %>
+  <% if (order.status === 'held' && !order.hotel_code) { %>
+    <p style="margin-top:18px"><a class="btn ghost" href="/<%= lang %>/hotels?pnr=<%= order.pnr %>"><%= tr.search.addHotel %></a></p>
+  <% } %>
+  <p style="margin-top:18px"><a href="/<%= lang %>/verify"><%= tr.nav.verify %></a> · <a href="/<%= lang %>/"><%= tr.nav.faq %></a></p>
+</section>
+
+<%- include('partials-foot') %>

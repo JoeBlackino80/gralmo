@@ -1,0 +1,33 @@
+</main>
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div>
+      <div class="logo light">Hold<span>Fare</span></div>
+      <p><%= tr.footer.service %></p>
+    </div>
+    <div>
+      <h4><%= tr.footer.contact %></h4>
+      <p>
+        <%= company.name %><br>
+        <%= company.street %><br>
+        <%= company.city %>, <%= company.country %><br>
+        IČO <%= company.ico %> · DIČ <%= company.dic %><br>
+        <a href="mailto:<%= company.email %>"><%= company.email %></a>
+      </p>
+    </div>
+    <div>
+      <h4><%= tr.footer.legal %></h4>
+      <p>
+        <a href="/<%= lang %>/terms"><%= tr.nav.terms %></a><br>
+        <a href="/<%= lang %>/privacy">Privacy</a><br>
+        <a href="/<%= lang %>/guides"><%= tr.nav.guides %></a><br>
+        <a href="/<%= lang %>/blog">Blog</a><br>
+        <a href="/en/partners">Partners (B2B)</a>
+      </p>
+    </div>
+  </div>
+  <div class="wrap copy">© <%= new Date().getFullYear() %> <%= company.name %> – <%= tr.footer.rights %></div>
+</footer>
+<script src="/attribution.js?v=1" defer></script>
+</body>
+</html>

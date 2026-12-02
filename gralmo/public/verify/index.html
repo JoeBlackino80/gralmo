@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Verify reservation – GRALMO air</title>
+<meta name="description" content="Verify a GRALMO air flight reservation (PNR) or hotel hold. Enter your booking reference and last name." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231f4ad8'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial'%3EG%3C/text%3E%3C/svg%3E" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Arial, Helvetica, sans-serif; background: #f4f6fb; color: #0f172a; min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: #1f4ad8; color: #fff; padding: 18px 24px; display: flex; align-items: center; gap: 12px; }
+  header .logo { width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #1f4ad8; font-weight: 800; font-size: 22px; display: flex; align-items: center; justify-content: center; }
+  header h1 { font-size: 19px; font-weight: 700; letter-spacing: .4px; }
+  header h1 span { font-weight: 400; opacity: .85; font-size: 14px; }
+  main { flex: 1; display: flex; justify-content: center; padding: 48px 16px; }
+  .card { background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(15,23,42,.08); max-width: 480px; width: 100%; padding: 32px; }
+  h2 { font-size: 22px; margin-bottom: 6px; }
+  .sub { color: #5b6472; font-size: 14px; margin-bottom: 22px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin: 14px 0 6px; }
+  input { width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; }
+  input:focus { outline: none; border-color: #1f4ad8; }
+  button { margin-top: 22px; width: 100%; padding: 14px; background: #1f4ad8; color: #fff; border: none; border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  #result { margin-top: 22px; border-radius: 12px; padding: 18px; font-size: 14px; display: none; }
+  #result.ok { display: block; background: #f0fdf4; border: 1.5px solid #86efac; }
+  #result.err { display: block; background: #fef2f2; border: 1.5px solid #fca5a5; }
+  #result h3 { font-size: 16px; margin-bottom: 10px; }
+  #result table { border-collapse: collapse; width: 100%; }
+  #result td { padding: 4px 10px 4px 0; color: #334155; }
+  #result td:first-child { color: #64748b; white-space: nowrap; }
+  .badge { display: inline-block; background: #16a34a; color: #fff; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 700; }
+  footer { text-align: center; color: #94a3b8; font-size: 12px; padding: 18px; }
+  footer a { color: #1f4ad8; text-decoration: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">G</div>
+  <h1>GRALMO air <span>· reservation lookup</span></h1>
+</header>
+<main>
+  <div class="card">
+    <h2>Verify your reservation</h2>
+    <p class="sub">Enter the booking reference (PNR) from your confirmation and the lead passenger's last name, exactly as in the passport.</p>
+    <form id="f">
+      <label for="pnr">Booking reference (PNR) or hotel code</label>
+      <input id="pnr" name="pnr" required maxlength="7" autocomplete="off" placeholder="e.g. VPQP9Z" style="text-transform:uppercase" />
+      <label for="ln">Last name</label>
+      <input id="ln" name="ln" required maxlength="60" autocomplete="family-name" placeholder="e.g. Bahamyirou" />
+      <button type="submit" id="btn">Verify reservation</button>
+    </form>
+    <div id="result"></div>
+  </div>
+</main>
+<footer>GRALMO air · operated by Ardelis Consulting Ltd., Seychelles · <a href="https://gralmo.com">gralmo.com</a></footer>
+<script>
+(function () {
+  var form = document.getElementById("f"), btn = document.getElementById("btn"), box = document.getElementById("result");
+  var SUPABASE_URL = "https://bshwmzmwugcgawisomnt.supabase.co";
+  var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJzaHdtem13dWdjZ2F3aXNvbW50Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE2MzgxNzEsImV4cCI6MjEwNzIxNDE3MX0.plE1Pb0KiryBCOhAp45Ohu5T3i4aRPvxI1XG8ShCixg";
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (character) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[character];
+    });
+  }
+  var GRM_PREFIX_SINCE = Date.parse("2026-12-04T00:00:00Z");
+  function gralmoFlightNumber(pnr, createdAt) {
+    var normalized = String(pnr == null ? "" : pnr).trim().toUpperCase();
+    var hash = 0x811c9dc5;
+    for (var i = 0; i < normalized.length; i++) {
+      hash ^= normalized.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    var created = typeof createdAt === "number" ? createdAt : Date.parse(createdAt || "");
+    var prefix = isFinite(created) && created >= GRM_PREFIX_SINCE ? "GRM" : "GR";
+    return prefix + String(1000 + ((hash >>> 0) % 9000));
+  }
+  function show(type, content) {
+    box.className = type;
+    box.innerHTML = content;
+    box.style.display = "block";
+  }
+  function finish() {
+    btn.disabled = false;
+    btn.textContent = "Verify reservation";
+  }
+  function until(value) {
+    if (!value) return "—";
+    return esc(new Date(value).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" })) + " UTC";
+  }
+  function minutes(value) {
+    if (typeof value !== "number") return "—";
+    var normalized = ((value % 1440) + 1440) % 1440;
+    return String(Math.floor(normalized / 60)).padStart(2, "0") + ":" + String(normalized % 60).padStart(2, "0");
+  }
+  function detail(label, value) {
+    return "<tr><td>" + esc(label) + "</td><td>" + value + "</td></tr>";
+  }
+  function statusBadge(status) {
+    var value = String(status || "active").toLowerCase();
+    var label = value === "active" ? "CONFIRMED" : value.toUpperCase();
+    return "<span class=\"badge\">" + esc(label) + "</span>";
+  }
+  function renderFlight(row) {
+    var snapshot = row.snapshot || {};
+    var flight = snapshot.snapshot && snapshot.snapshot.from ? snapshot.snapshot : snapshot;
+    var passengers = Array.isArray(snapshot.passengers) ? snapshot.passengers.map(function (passenger) {
+      return esc([passenger.firstName, passenger.lastName].filter(Boolean).join(" "));
+    }).filter(Boolean).join("<br>") : esc(row.last_name || "—");
+    var from = flight.from || {}, to = flight.to || {};
+    var rows = detail("Booking ref (PNR)", "<strong>" + esc(row.code) + "</strong>");
+    rows += detail("Issued by", "GRALMO Air");
+    rows += detail("Type", "Flight reservation hold");
+    rows += detail("Passenger" + (Number(row.pax) > 1 ? "s" : ""), passengers);
+    if (row.pax) rows += detail("Number of passengers", esc(row.pax));
+    if (from.code || to.code) rows += detail("Route", esc([from.code, from.city].filter(Boolean).join(" · ") + " → " + [to.code, to.city].filter(Boolean).join(" · ")));
+    if (flight.date) rows += detail("Date", esc(flight.date));
+    rows += detail("Flight", esc(gralmoFlightNumber(row.code, snapshot.createdAt || row.created_at || null)));
+    rows += detail("Departure", esc(minutes(flight.departMinutes)));
+    rows += detail("Arrival", esc(minutes(typeof flight.departMinutes === "number" && typeof flight.durationMinutes === "number" ? flight.departMinutes + flight.durationMinutes : null)));
+    if (flight.aircraft) rows += detail("Aircraft", esc(flight.aircraft));
+    rows += detail("Status", statusBadge(row.status));
+    rows += detail("Held until", until(row.hold_until || snapshot.holdUntil));
+    show("ok", "<h3>Reservation found</h3><table>" + rows + "</table>");
+  }
+  function renderHoldFare(body) {
+    var rows = "";
+    if (body.kind === "flight") {
+      rows += detail("Booking ref (PNR)", "<strong>" + esc(body.pnr) + "</strong>");
+      rows += detail("Issued by", "GRALMO Air");
+      rows += detail("Type", "Flight reservation hold");
+      rows += detail("Flight", esc(gralmoFlightNumber(body.pnr, body.createdAt || null)));
+      if (body.pax) rows += detail("Passengers", esc(body.pax));
+    } else {
+      rows += detail("Reference", "<strong>" + esc(body.code) + "</strong>");
+      rows += detail("Type", "Hotel reservation hold");
+      if (body.hotel) rows += detail("Hotel", esc(body.hotel + (body.city ? ", " + body.city : "")));
+    }
+    rows += detail("Status", statusBadge(body.status));
+    rows += detail("Held until", until(body.holdUntil));
+    show("ok", "<h3>Reservation found</h3><table>" + rows + "</table>");
+  }
+  function notFound() {
+    show("err", "<h3>Reservation not found</h3><p>Check the booking reference and last name (exactly as in the passport) and try again.</p>");
+  }
+  function unavailable() {
+    show("err", "<h3>Verification unavailable</h3><p>Please try again in a moment.</p>");
+  }
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    var pnr = document.getElementById("pnr").value.trim().toUpperCase();
+    var lastName = document.getElementById("ln").value.trim();
+    box.className = "";
+    box.style.display = "none";
+    btn.disabled = true;
+    btn.textContent = "Checking…";
+    try {
+      var gralmoResponse = await fetch(SUPABASE_URL + "/rest/v1/rpc/public_lookup_reservation", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": "Bearer " + SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify({ pnr: pnr, lastname: lastName })
+      });
+      var rows = await gralmoResponse.json();
+      if (gralmoResponse.status === 200 && Array.isArray(rows) && rows.length) {
+        renderFlight(rows[0]);
+        return;
+      }
+      if (gralmoResponse.status !== 200 && gralmoResponse.status !== 404) {
+        unavailable();
+        return;
+      }
+
+      var holdFareResponse = await fetch("https://holdfare.com/api/pnr-lookup?pnr=" + encodeURIComponent(pnr) + "&lastName=" + encodeURIComponent(lastName));
+      var body = await holdFareResponse.json();
+      if (holdFareResponse.status === 200 && body && (body.kind === "flight" || body.kind === "hotel")) {
+        renderHoldFare(body);
+      } else if (holdFareResponse.status === 404) {
+        notFound();
+      } else {
+        unavailable();
+      }
+    } catch (error) {
+      unavailable();
+    } finally {
+      finish();
+    }
+  });
+
+  var params = new URLSearchParams(location.search);
+  var initialPnr = params.get("ref") || params.get("pnr");
+  var initialLastName = params.get("lastName");
+  if (initialPnr && initialLastName) {
+    document.getElementById("pnr").value = initialPnr.trim().toUpperCase();
+    document.getElementById("ln").value = initialLastName.trim();
+    form.requestSubmit();
+  }
+})();
+</script>
+</body>
+</html>

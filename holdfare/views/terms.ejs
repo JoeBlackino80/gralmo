@@ -1,0 +1,57 @@
+<%- include('partials-head', { title: tr.nav.terms }) %>
+
+<article class="wrap prose">
+  <h1><%= tr.nav.terms %></h1>
+  <p class="muted">Last updated: November 2026</p>
+
+  <h2>1. What this service is – and what it is not</h2>
+  <p>HoldFare sells <strong>reservation holds</strong>: a genuine booking created in the name of the traveller in the airline's or hotel's own reservation system, kept active for a fixed period (72 hours, 7 days or 21 days for flights; 7, 14 or 31 days for hotels).</p>
+  <p>A hold is <strong>not a ticket and not a paid stay</strong>. No ticket is issued, no airline or hotel is paid, and the reservation cannot be used for check-in, boarding or accommodation. To travel or to stay, a ticket or a paid booking must be purchased separately. When the hold expires, the booking is released automatically and nothing further is charged by anyone.</p>
+  <p>Most airlines and hotels publish a booking on their own website only after it is paid; that is how their systems work, not a defect of this service. Verification through the operator (section 6) is available at any time.</p>
+
+  <h2>2. Prices</h2>
+  <p>The price is a one-time service fee, shown before you confirm:</p>
+  <ul>
+    <li>Flight hold – 72 hours: €9.90</li>
+    <li>Flight hold – 7 days: €19.90</li>
+    <li>Flight hold – 21 days: €49.90</li>
+    <li>Hotel hold – 7 days: €2.00</li>
+    <li>Hotel hold – 14 days: €6.00</li>
+    <li>Hotel hold – 31 days: €8.00</li>
+  </ul>
+  <p><strong>Package price:</strong> if you already hold an active flight reservation with us and enter its booking reference when creating a hotel hold, the hotel hold fee is 20 % off (€1.60 / €4.80 / €6.40). The reference is checked against our system automatically; if it is not found or no longer active, the standard price applies.</p>
+  <p>There are no other fees, no subscriptions and no renewals. The price never changes after your order.</p>
+
+  <h2>3. Payment</h2>
+  <p><strong>Flight holds and hotel holds</strong> are paid by card. Card payments are processed by Stripe; the charge appears under <%= company.name %>. We never see or store your card number. No other payment method is offered.</p>
+
+  <h2>4. Delivery</h2>
+  <p>The booking reference and the confirmation documents are delivered to the e-mail address entered in the order, normally within 15 minutes at any hour of the day. If you entered a “needed for” date for a flight hold, the reservation is created the day before that date instead.</p>
+  <p>The reference never changes during the period you paid for.</p>
+
+  <h2>5. Cancellation and refunds</h2>
+  <p><strong>Flight holds:</strong> you can cancel within 3 hours of payment for a full refund. After that, the fee is non-refundable once the reservation has been created, because the hold is then active in the airline's system.</p>
+  <p><strong>Hotel holds:</strong> you can cancel a hotel hold at any time before the check-in date, free of charge, via the Verify page or by e-mail. The service fee for an already created hold is non-refundable.</p>
+  <p><strong>Failure to create:</strong> if we cannot create a reservation (for example the departure is too close for the airline to hold it), you are refunded automatically and in full within minutes.</p>
+
+  <h2>6. Verification</h2>
+  <p>Anyone holding the reference – you, a consulate, an airline, a border authority – can verify it at the Verify page on this site, or by writing to <a href="mailto:<%= helpEmail %>"><%= helpEmail %></a>. We confirm the reservation, its route or property, and its validity.</p>
+
+  <h2>7. Operating and marketing carriers</h2>
+  <p>Some flight reservations are created with a <strong>marketing carrier</strong> while the flight itself is operated by another airline – under a wet lease (ACMI) or a codeshare agreement. This is standard industry practice and does not affect your reservation: the booking reference always belongs to the reservation exactly as created, and it remains verifiable as described in section 6, regardless of which carrier operates the aircraft.</p>
+
+  <h2>8. Visa and immigration decisions</h2>
+  <p>A reservation is the document commonly requested as proof of onward travel or accommodation. The acceptance of any application is decided solely by the relevant authority, and this service cannot influence that decision. We guarantee that the reservation is genuine, created in your name, and verifiable – not the outcome of your application.</p>
+
+  <h2>9. Correct traveller data</h2>
+  <p>The reservation is created exactly from the names and dates you enter. A reservation with a misspelled name may be rejected by an authority; check the confirmation e-mail immediately and contact us if anything is wrong.</p>
+
+  <h2>10. Liability</h2>
+  <p>Our liability is limited to the service fee paid. We are not liable for visa refusals, missed appointments, changes in consular requirements, or airline/hotel schedule changes, because a hold does not reserve a specific seat or room inventory beyond the booking record itself.</p>
+
+  <h2>11. Operator and governing law</h2>
+  <p><%= company.name %>, <%= company.street %>, <%= company.city %>, <%= company.country %>, IČO <%= company.ico %>, DIČ <%= company.dic %>, VAT payer. Contact: <a href="mailto:<%= helpEmail %>"><%= helpEmail %>.</p>
+  <p>These terms are governed by the law of the Czech Republic; the competent courts are those of Prague, Czech Republic.</p>
+</article>
+
+<%- include('partials-foot') %>

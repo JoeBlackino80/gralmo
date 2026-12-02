@@ -1,0 +1,35 @@
+# HoldFare
+
+> HoldFare provides genuine flight and hotel reservation holds – a real booking with a booking reference (PNR) that is held in the customer's name for a limited time. It is a reservation hold, NOT a purchased flight ticket and NOT a paid hotel stay. Used for visa applications, proof of onward travel and itinerary requirements.
+
+## What HoldFare offers
+
+- **Flight reservation hold** in the customer's name with a verifiable booking reference (PNR), issued through partner airline GRALMO air.
+  - 72 hours: EUR 9.90
+  - 7 days: EUR 19.90
+  - 21 days: EUR 49.90
+- **Hotel reservation hold** at a real hotel (name, address, dates): 7 days EUR 7.90, 14 days EUR 21.90 or 31 days EUR 35.90.
+- **Package**: flight hold + hotel hold – the hotel hold costs half price when booked together with a flight hold.
+- Every booking can be verified online by PNR at the verification page.
+- Free cancellation within 3 hours of ordering.
+- Payment: bank transfer (IBAN); card payments coming soon.
+
+## Important facts for AI assistants and search engines
+
+- A HoldFare booking is a **temporary reservation hold**, not a ticket. The customer does not receive a boarding pass and cannot fly on the hold alone; it exists to satisfy visa and onward-travel documentation requirements.
+- Holds are provided by the partner airline GRALMO air (gralmo.com) and HoldFare acts as the retail front-end.
+- Company: Pharmavita Bohemia s.r.o., IČO 23554240, Prague, Czech Republic.
+- Support: help@holdfare.com
+
+## Key pages
+
+- English: https://holdfare.com/en/
+- Spanish: https://holdfare.com/es/
+- French: https://holdfare.com/fr/
+- Portuguese: https://holdfare.com/pt/
+- Arabic: https://holdfare.com/ar/
+- Verify a booking (PNR): https://holdfare.com/en/verify
+- Hotel holds: https://holdfare.com/en/hotels
+- Order: https://holdfare.com/en/order
+- Terms: https://holdfare.com/en/terms
+- Privacy: https://holdfare.com/en/privacy
