@@ -42,8 +42,10 @@ const overrides: Record<Lang, Overrides> = {
   },
   es: {
     hero: {
-      badge: "Búsqueda global de vuelos",
-      sub: "Busque ofertas actuales de aerolíneas, compare operadores, aviones y tarifas, y verifique una reserva existente en un solo lugar.",
+      badge: "Socios aprobados · bloqueos 72–504 h",
+      t1: "Retén un asiento.",
+      t2: "Hasta 21 días.",
+      sub: "Los socios aprobados venden inventario real de aerolíneas bajo una marca. Reservas, bloqueos y cada PNR quedan en GRALMO air.",
     },
     dest: { badge: "Búsqueda global", text: "Explore ofertas actuales de aerolíneas desde Abu Dabi y otros aeropuertos del mundo." },
     why: {
@@ -85,8 +87,10 @@ const overrides: Record<Lang, Overrides> = {
   },
   pt: {
     hero: {
-      badge: "Pesquisa global de voos",
-      sub: "Pesquise ofertas atuais das companhias aéreas, compare operadores, aeronaves e preços e verifique uma reserva existente num só lugar.",
+      badge: "Parceiros aprovados · bloqueios 72–504 h",
+      t1: "Retenha um lugar.",
+      t2: "Até 21 dias.",
+      sub: "Parceiros aprovados vendem inventário real das companhias sob uma marca. Reservas, bloqueios e cada PNR ficam na GRALMO air.",
     },
     dest: { badge: "Pesquisa global", text: "Explore ofertas atuais das companhias aéreas a partir de Abu Dhabi e de outros aeroportos do mundo." },
     why: {
@@ -105,8 +109,10 @@ const overrides: Record<Lang, Overrides> = {
   },
   ru: {
     hero: {
-      badge: "Глобальный поиск рейсов",
-      sub: "Ищите актуальные предложения авиакомпаний, сравнивайте операторов, самолёты и цены и проверяйте бронирования в одном месте.",
+      badge: "Одобренные партнёры · холды 72–504 ч",
+      t1: "Удержите место.",
+      t2: "До 21 дня.",
+      sub: "Одобренные партнёры продают реальную ёмкость перевозчиков под одной маркой. Бронирования, холды и каждый PNR остаются в GRALMO air.",
     },
     dest: { badge: "Глобальный поиск", text: "Изучайте актуальные предложения авиакомпаний из Абу-Даби и других аэропортов мира." },
     why: {
@@ -125,8 +131,10 @@ const overrides: Record<Lang, Overrides> = {
   },
   zh: {
     hero: {
-      badge: "全球航班搜索",
-      sub: "搜索航空公司当前报价，比较承运人、机型和票价，并在一处验证现有预订。",
+      badge: "已认证合作伙伴 · 保留 72–504 小时",
+      t1: "保留座位。",
+      t2: "最长 21 天。",
+      sub: "已认证合作伙伴以同一品牌销售真实的承运人舱位。预订、保留与每个 PNR 都留在 GRALMO air。",
     },
     dest: { badge: "全球搜索", text: "探索从阿布扎比及全球其他机场出发的航空公司当前报价。" },
     why: {
@@ -145,8 +153,10 @@ const overrides: Record<Lang, Overrides> = {
   },
   ar: {
     hero: {
-      badge: "بحث عالمي عن الرحلات",
-      sub: "ابحث عن عروض شركات الطيران الحالية، وقارن المشغّلين والطائرات والأسعار، وتحقق من حجز قائم في مكان واحد.",
+      badge: "شركاء معتمدون · تعليق 72–504 ساعة",
+      t1: "احجز مقعدك.",
+      t2: "حتى 21 يوماً.",
+      sub: "يبيع الشركاء المعتمدون سعة ناقلين حقيقية تحت علامة واحدة. الحجوزات والتعليقات وكل PNR تبقى لدى GRALMO air.",
     },
     dest: { badge: "بحث عالمي", text: "استكشف عروض شركات الطيران الحالية من أبوظبي والمطارات الأخرى حول العالم." },
     why: {
