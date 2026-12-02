@@ -1,6 +1,7 @@
 import { Globe2, Instagram, Mail, Plane } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { LEGAL } from "@/i18n/legal";
+import VerifyBlock from "@/components/VerifyBlock";
 
 interface Props {
   onPrivacy: () => void;
@@ -85,6 +86,8 @@ export default function Footer({ onPrivacy, onTerms }: Props) {
           </ul>
         </div>
       </div>
+
+      <VerifyBlock />
 
       <div className="border-t border-white/10 py-5 text-center text-xs text-night-400">
         <div className="mb-2 flex items-center justify-center gap-5">

@@ -10,6 +10,8 @@ import SearchForm, { type SearchParams } from "@/components/SearchForm";
 import FaqSection from "@/components/FaqSection";
 import { AIRPORTS, POPULAR_DESTINATIONS } from "@/lib/booking";
 import { useI18n } from "@/i18n";
+import { TRUST } from "@/i18n/trust";
+import KnownIssues from "@/components/KnownIssues";
 
 interface Props {
   onSearch: (p: SearchParams) => void;
@@ -17,7 +19,8 @@ interface Props {
 }
 
 export default function HomePage({ onSearch, onManage }: Props) {
-  const { tr, fmtMoney, countryName, fill } = useI18n();
+  const { tr, lang, fmtMoney, countryName, fill } = useI18n();
+  const tx = TRUST[lang];
 
   return (
     <div>
@@ -57,12 +60,14 @@ export default function HomePage({ onSearch, onManage }: Props) {
         </div>
       </section>
 
+      <KnownIssues />
+
       {/* ─── Číselná lišta dôveryhodnosti ─── */}
       <section className="border-b border-night-100 bg-white">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-8 text-center sm:grid-cols-3">
           {[
-            { n: "7 917", label: tr.stats.airports },
-            { n: "7", label: tr.stats.languages },
+            { n: "4", label: tx.fleet },
+            { n: "72–504", label: tx.holds },
             { n: "PNR", label: tr.stats.lookup },
           ].map((s) => (
             <div key={s.label}>

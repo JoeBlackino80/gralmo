@@ -166,12 +166,12 @@ function FlightCard({ flight: f, pax, onSelect }: { flight: Flight; pax: number;
           <div className="text-end"><div className="font-display text-xl font-extrabold tabular-nums">{fmtTime(arrivalMinutes(f))}</div><div className="text-xs font-bold text-night-500">{f.to.code}{dayOffset(f) > 0 ? ` · +${dayOffset(f)} d` : ""}</div></div>
         </div>
         <div className="text-xs text-night-500 lg:max-w-44 lg:text-end">
-          <div className="font-bold text-night-700">{f.flightNo}</div>
-          {f.airline && <div>{fill(copy.operatedBy, { airline: f.airline })}</div>}
+          <div className="font-bold tabular-nums text-night-700">{f.flightNo}</div>
+          {f.airline && <div className="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-night-400">{fill(copy.operatedBy, { airline: f.airline })}</div>}
           <div>{f.aircraft || copy.aircraftTbc}</div>
           {f.aircraft && <div className="mt-0.5 text-[10px]">{copy.aircraftNote}</div>}
         </div>
-        <div className="text-end"><div className="font-display text-2xl font-extrabold text-night-800">{fmtMoney(f.priceLight, f.currency)}</div><div className="text-xs text-night-500">{tr.flight.perPerson}</div></div>
+        <div className="text-end"><div className="font-display text-2xl font-extrabold tabular-nums text-night-800">{fmtMoney(f.priceLight, f.currency)}</div><div className="text-xs text-night-500">{tr.flight.perPerson}</div></div>
       </div>
       <div className="border-t border-night-100 bg-night-50/50 px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
