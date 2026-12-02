@@ -11,9 +11,9 @@ type Overrides = {
   footer: Partial<Dict["footer"]>;
   mg: Partial<Dict["mg"]>;
   x: Partial<Dict["x"]>;
-  holdSec: Partial<Dict["holdSec"]>;
-  flight: Partial<Dict["flight"]>;
-  pr: Partial<Dict["pr"]>;
+  holdSec?: Partial<Dict["holdSec"]>;
+  flight?: Partial<Dict["flight"]>;
+  pr?: Partial<Dict["pr"]>;
 };
 
 const overrides: Record<Lang, Overrides> = {
